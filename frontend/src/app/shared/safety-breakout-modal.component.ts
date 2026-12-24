@@ -1,11 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { LanguageService } from '../core/language.service';
+import { BilingualTextComponent } from './bilingual-text.component';
 import { SafetyEscalationService } from '../core/safety-escalation.service';
 
 @Component({
   selector: 'app-safety-breakout-modal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, BilingualTextComponent],
   template: `
     @if (safetyService.isEscalated() && !safetyService.isDismissed()) {
       <div class="safety-backdrop animate-fade-in" role="alertdialog" aria-modal="true" aria-labelledby="safety-title" (click)="safetyService.dismissModal()">
@@ -19,16 +21,16 @@ import { SafetyEscalationService } from '../core/safety-escalation.service';
               <div>
                 <div class="badge-row">
                   <span class="soft-alert-badge">BREAK-OUT</span>
-                  <span class="badge-sub">জরুরি নিরাপত্তা সতর্কতা</span>
+                  <span class="badge-sub"><app-bi bn="জরুরি নিরাপত্তা সতর্কতা" en="Urgent safety alert" short></app-bi></span>
                 </div>
-                <h2 id="safety-title" class="safety-title">নিরাপত্তা সহায়তা ও দিকনির্দেশনা</h2>
+                <h2 id="safety-title" class="safety-title"><app-bi bn="নিরাপত্তা সহায়তা ও দিকনির্দেশনা" en="Safety help and guidance"></app-bi></h2>
               </div>
             </div>
             <button
               type="button"
               class="close-icon-btn"
               (click)="safetyService.dismissModal()"
-              title="পপআপ বন্ধ করুন"
+              [title]="langService.t('পপআপ বন্ধ করুন', 'Close this message')"
               aria-label="Close"
             >
               ✕
@@ -41,15 +43,15 @@ import { SafetyEscalationService } from '../core/safety-escalation.service';
             <div class="alert-prompt-box">
               <div class="prompt-icon">⚠️</div>
               <div class="prompt-text">
-                <h3 class="prompt-headline">আপনি এখনই বিপদে আছেন বলে মনে হচ্ছে।</h3>
+                <h3 class="prompt-headline"><app-bi bn="আপনি এখনই বিপদে আছেন বলে মনে হচ্ছে।" en="It seems you may be in danger right now."></app-bi></h3>
                 <p class="prompt-reason">
                   {{
                     safetyService.safetyReason() ||
-                    'শারীরিক নির্যাতন, হুমকি বা তাৎক্ষণিক ঝুঁকির ইঙ্গিত পাওয়া গেছে। আপনার সুরক্ষা সবার আগে।'
+                    langService.t('শারীরিক নির্যাতন, হুমকি বা তাৎক্ষণিক ঝুঁকির ইঙ্গিত পাওয়া গেছে। আপনার সুরক্ষা সবার আগে।', 'Signs of violence, threats or immediate risk were found. Your safety comes first.')
                   }}
                 </p>
                 <p class="prompt-instruction">
-                  স্বয়ংক্রিয় ফরম পূরণ স্থগিত করা হয়েছে। তাৎক্ষণিক সুরক্ষার জন্য নিচে সরাসরি কল করুন:
+                  <app-bi bn="স্বয়ংক্রিয় ফরম পূরণ স্থগিত করা হয়েছে। তাৎক্ষণিক সুরক্ষার জন্য নিচে সরাসরি কল করুন:" en="The form has been paused. For immediate protection, call one of these numbers:"></app-bi>
                 </p>
               </div>
             </div>
@@ -58,14 +60,14 @@ import { SafetyEscalationService } from '../core/safety-escalation.service';
             <div class="voice-status-bar">
               <div class="voice-status-left">
                 <span class="speaker-icon">🔊</span>
-                <span>ভয়েসে জরুরি দিকনির্দেশনা শোনানো হচ্ছে</span>
+                <span><app-bi bn="ভয়েসে জরুরি দিকনির্দেশনা শোনানো হচ্ছে" en="Emergency guidance is being read aloud" short></app-bi></span>
               </div>
               <div class="voice-status-actions">
                 <button type="button" class="voice-ctrl-btn" (click)="safetyService.speakEmergencyNotice()">
-                  🔁 পুনরায় শুনুন
+                  🔁 <app-bi bn="পুনরায় শুনুন" en="Replay" short></app-bi>
                 </button>
                 <button type="button" class="voice-ctrl-btn mute" (click)="safetyService.stopSpeaking()">
-                  🔇 নিঃশব্দ
+                  🔇 <app-bi bn="নিঃশব্দ" en="Mute" short></app-bi>
                 </button>
               </div>
             </div>
@@ -75,30 +77,30 @@ import { SafetyEscalationService } from '../core/safety-escalation.service';
               <!-- 1. National Legal Aid Helpline 16430 -->
               <div class="helpline-row">
                 <div class="row-info">
-                  <span class="service-label">জাতীয় হেল্পলাইন (টোল-ফ্রি)</span>
+                  <span class="service-label"><app-bi bn="জাতীয় হেল্পলাইন (টোল-ফ্রি)" en="National helpline (toll-free)"></app-bi></span>
                   <div class="service-number-group">
                     <span class="service-icon">📞</span>
-                    <strong class="service-number">১৬৪৩০</strong>
+                    <strong class="service-number"><app-bi bn="১৬৪৩০" en="16430"></app-bi></strong>
                   </div>
-                  <span class="service-desc">সরকারি জাতীয় আইনি সহায়তা ও পরামর্শ</span>
+                  <span class="service-desc"><app-bi bn="সরকারি জাতীয় আইনি সহায়তা ও পরামর্শ" en="Government legal aid and advice" short></app-bi></span>
                 </div>
                 <a href="tel:16430" class="call-btn btn-primary">
-                  <span>📞 এখনই কল করুন</span>
+                  <span>📞 <app-bi bn="এখনই কল করুন" en="Call now" short></app-bi></span>
                 </a>
               </div>
 
               <!-- 2. National Emergency Service 999 -->
               <div class="helpline-row">
                 <div class="row-info">
-                  <span class="service-label">জরুরি পুলিশ ও উদ্ধার</span>
+                  <span class="service-label"><app-bi bn="জরুরি পুলিশ ও উদ্ধার" en="Police and rescue"></app-bi></span>
                   <div class="service-number-group">
                     <span class="service-icon">🚨</span>
-                    <strong class="service-number text-alert">৯৯৯</strong>
+                    <strong class="service-number text-alert"><app-bi bn="৯৯৯" en="999"></app-bi></strong>
                   </div>
-                  <span class="service-desc">তাৎক্ষণিক পুলিশ ও অ্যাম্বুলেন্স সহায়তা</span>
+                  <span class="service-desc"><app-bi bn="তাৎক্ষণিক পুলিশ ও অ্যাম্বুলেন্স সহায়তা" en="Immediate police and ambulance support" short></app-bi></span>
                 </div>
                 <a href="tel:999" class="call-btn btn-alert">
-                  <span>🚨 ৯৯৯-এ কল করুন</span>
+                  <span>🚨 <app-bi bn="৯৯৯-এ কল করুন" en="Call 999" short></app-bi></span>
                 </a>
               </div>
 
@@ -110,25 +112,25 @@ import { SafetyEscalationService } from '../core/safety-escalation.service';
                     <span class="service-icon">⚖️</span>
                     <strong class="service-number text-clinic">{{ safetyService.clinicPhone() }}</strong>
                   </div>
-                  <span class="service-desc">নিকটস্থ আইন সহায়তা কেন্দ্র ও প্যানেল আইনজীবী</span>
+                  <span class="service-desc"><app-bi bn="নিকটস্থ আইন সহায়তা কেন্দ্র ও প্যানেল আইনজীবী" en="Nearest legal aid centre and panel advocate" short></app-bi></span>
                 </div>
                 <a [href]="'tel:' + safetyService.clinicPhone()" class="call-btn btn-outline">
-                  <span>📞 কেন্দ্রে কল করুন</span>
+                  <span>📞 <app-bi bn="কেন্দ্রে কল করুন" en="Call the centre" short></app-bi></span>
                 </a>
               </div>
 
               <!-- 4. Women and Children Repression Prevention Helpline 109 -->
               <div class="helpline-row">
                 <div class="row-info">
-                  <span class="service-label">নারী ও শিশু নির্যাতন প্রতিরোধ সেল</span>
+                  <span class="service-label"><app-bi bn="নারী ও শিশু নির্যাতন প্রতিরোধ সেল" en="Violence against women and children cell"></app-bi></span>
                   <div class="service-number-group">
                     <span class="service-icon">🛡️</span>
-                    <strong class="service-number">১০৯</strong>
+                    <strong class="service-number"><app-bi bn="১০৯" en="109"></app-bi></strong>
                   </div>
-                  <span class="service-desc">টোল-ফ্রি জরুরি সহায়তা ও আশ্রয় সেল</span>
+                  <span class="service-desc"><app-bi bn="টোল-ফ্রি জরুরি সহায়তা ও আশ্রয় সেল" en="Toll-free emergency support and shelter" short></app-bi></span>
                 </div>
                 <a href="tel:109" class="call-btn btn-secondary">
-                  <span>📞 ১০৯ এ কল করুন</span>
+                  <span>📞 <app-bi bn="১০৯ এ কল করুন" en="Call 109" short></app-bi></span>
                 </a>
               </div>
             </div>
@@ -140,16 +142,16 @@ import { SafetyEscalationService } from '../core/safety-escalation.service';
               type="button"
               class="safe-exit-btn"
               (click)="safetyService.quickSafeExit()"
-              title="স্ক্রিন থেকে অবিলম্বে বের হয়ে নিরাপদ পেজে যান"
+              [title]="langService.t('স্ক্রিন থেকে অবিলম্বে বের হয়ে নিরাপদ পেজে যান', 'Leave this screen immediately for a safe page')"
             >
-              🚪 নিরাপদ প্রস্থান (Quick Exit)
+              🚪 <app-bi bn="নিরাপদ প্রস্থান" en="Quick Exit" short></app-bi>
             </button>
             <button
               type="button"
               class="dismiss-action-btn"
               (click)="safetyService.dismissModal()"
             >
-              পপআপ বন্ধ করুন
+              <app-bi bn="পপআপ বন্ধ করুন" en="Close this message" short></app-bi>
             </button>
           </div>
         </div>
@@ -553,5 +555,6 @@ import { SafetyEscalationService } from '../core/safety-escalation.service';
   `]
 })
 export class SafetyBreakoutModalComponent {
+  readonly langService = inject(LanguageService);
   readonly safetyService = inject(SafetyEscalationService);
 }

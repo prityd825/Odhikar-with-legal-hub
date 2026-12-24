@@ -4,12 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { DEMO_LEGAL_PROFILES, LegalUserProfile } from '../../core/auth.models';
+import { BilingualTextComponent } from '../../shared/bilingual-text.component';
 import { LanguageService } from '../../core/language.service';
 
 @Component({
   selector: 'app-paralegal-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, BilingualTextComponent],
   templateUrl: './paralegal-login.component.html',
   styleUrls: ['./paralegal-login.component.css']
 })
@@ -24,9 +25,9 @@ export class ParalegalLoginComponent {
   // Form Fields
   sanadNumber: string = 'BD-BAR/DHAKA/2018/14290';
   pinCode: string = '123456';
-  selectedCourt: string = 'ঢাকা জেলা ও দায়রা জজ আদালত';
+  selectedCourt: string = 'ঢাকা জেলা ও দায়রা জজ আদালত';
   courtOptions: string[] = [
-    'ঢাকা জেলা ও দায়রা জজ আদালত',
+    'ঢাকা জেলা ও দায়রা জজ আদালত',
     'পারিবারিক আদালত ও মহানগর হাকিম আদালত, ঢাকা',
     'নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল, ঢাকা',
     'জাতীয় আইনগত সহায়তা প্রদান সংস্থা (NLASO) কেন্দ্রীয় ডেস্ক'

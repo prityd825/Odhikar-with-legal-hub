@@ -1065,7 +1065,9 @@
   font-size: 13px;
   color: #18322C;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -1609,6 +1611,10 @@
     gap: 12px;
     margin-bottom: 14px;
     padding-bottom: 12px;
+  }
+
+  .topbar > :first-child {
+    flex: 0 0 auto;
   }
 
   .topbar-brand h1 {
@@ -2631,4 +2637,53 @@
   .case-workspace-header-right {
     justify-content: flex-start;
   }
+}
+
+/* Phone layout */
+@media (max-width: 640px) {
+  .para-topbar-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .para-profile-btn {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .para-profile-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .para-profile-desig {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .para-filter-select-wrapper {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .para-toolbar-search-box,
+  .para-category-select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.case-id-badge {
+  white-space: nowrap;
+}
+
+.meta-item strong,
+.case-ref-chip {
+  margin-left: 0.35em;
+}
+
+.prototype-notice-content strong {
+  margin-right: 0.5em;
 }

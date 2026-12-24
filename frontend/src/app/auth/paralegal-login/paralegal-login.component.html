@@ -11,11 +11,11 @@
         </div>
         <div class="brand-info">
           <h1>
-            <span>প্রকল্প অধিকার · Project Odhikar</span>
-            <span class="portal-badge">প্যারালেগাল ও আইনজীবী পোর্টাল · Paralegal Portal</span>
+            <span><app-bi bn="প্রকল্প অধিকার" en="Project Odhikar"></app-bi></span>
+            <span class="portal-badge"><app-bi bn="প্যারালেগাল ও আইনজীবী পোর্টাল" en="Paralegal Portal" short></app-bi></span>
           </h1>
           <p class="brand-sub">
-            গণপ্রজাতন্ত্রী বাংলাদেশ সরকার অনুমোদিত লিগ্যাল এইড ও বিচারিক সহায়তা প্ল্যাটফর্ম · Judicial Legal Aid Platform
+            <app-bi bn="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার অনুমোদিত লিগ্যাল এইড ও বিচারিক সহায়তা প্ল্যাটফর্ম" en="Judicial Legal Aid Platform" short></app-bi>
           </p>
         </div>
       </div>
@@ -28,19 +28,17 @@
             class="lang-btn"
             [class.active]="langService.currentLang() === 'both'"
             (click)="langService.setLang('both')"
-            title="উভয় ভাষায় দেখুন · View Both Languages"
+            [title]="langService.t('উভয় ভাষায় দেখুন', 'View Both Languages')"
           >
-            <span class="lang-flag">🌐</span>
-            <span>উভয় · Both</span>
+            <span>উভয় / Both</span>
           </button>
           <button
             type="button"
             class="lang-btn"
             [class.active]="langService.currentLang() === 'bn'"
             (click)="langService.setLang('bn')"
-            title="শুধুমাত্র বাংলায় দেখুন"
+            [title]="langService.t('শুধুমাত্র বাংলায় দেখুন', 'View in Bangla only')"
           >
-            <span class="lang-flag">🇧🇩</span>
             <span>বাংলা</span>
           </button>
           <button
@@ -50,14 +48,13 @@
             (click)="langService.setLang('en')"
             title="Switch to English"
           >
-            <span class="lang-flag">🇬🇧</span>
             <span>English</span>
           </button>
         </div>
 
-        <a routerLink="/" class="back-home-btn" title="মূল পাতায় ফিরে যান | Back to Home">
+        <a routerLink="/" class="back-home-btn" [title]="langService.t('মূল পাতায় ফিরে যান', 'Back to Home')">
           <span>←</span>
-          <span>{{ langService.t('মূল পাতা', 'Home') }}</span>
+          <span><app-bi bn="মূল পাতা" short en="Home"></app-bi></span>
         </a>
       </div>
     </div>
@@ -72,9 +69,9 @@
           <div>
             <div class="card-header-bar">
               <div>
-                <span class="card-step-badge">অফিসিয়াল ক্রেডেনশিয়াল · Official Credentials</span>
+                <span class="card-step-badge"><app-bi bn="অফিসিয়াল ক্রেডেনশিয়াল" en="Official Credentials" short></app-bi></span>
                 <div class="form-title-group">
-                  <h2>আইনজীবী ও প্যারালেগাল পোর্টাল · Advocate & Paralegal Login</h2>
+                  <h2><app-bi bn="আইনজীবী ও প্যারালেগাল পোর্টাল" en="Advocate &amp; Paralegal Login"></app-bi></h2>
                 </div>
               </div>
               <div class="form-icon-shield">🛡️</div>
@@ -84,7 +81,7 @@
               <!-- Sanad / Roll ID -->
               <div class="form-field">
                 <label class="field-label">
-                  বাংলাদেশ বার কাউন্সিল সনদ / NLASO রেজিষ্ট্রেশন নম্বর · Bar Council Sanad / NLASO Reg No
+                  <app-bi bn="বাংলাদেশ বার কাউন্সিল সনদ / NLASO রেজিষ্ট্রেশন নম্বর" en="Bar Council Sanad / NLASO Reg No"></app-bi>
                 </label>
                 <div class="input-wrapper">
                   <input
@@ -92,10 +89,10 @@
                     [(ngModel)]="sanadNumber"
                     name="sanadNumber"
                     class="form-input-text"
-                    placeholder="যেমন / e.g.: BD-BAR/DHAKA/2018/14290"
+                    [placeholder]="langService.t('যেমন', 'e.g.: BD-BAR/DHAKA/2018/14290')"
                     required
                   />
-                  <span class="input-badge">যাচাইযোগ্য · Verifiable</span>
+                  <span class="input-badge"><app-bi bn="যাচাইযোগ্য" en="Verifiable" short></app-bi></span>
                 </div>
               </div>
 
@@ -103,9 +100,9 @@
               <div class="form-field">
                 <div class="field-label-row">
                   <label class="field-label">
-                    গোপন সিকিউরিটি পিন · Security PIN
+                    <app-bi bn="গোপন সিকিউরিটি পিন" en="Security PIN"></app-bi>
                   </label>
-                  <span class="field-sub-hint">ডেমো পিন · Demo PIN: 123456</span>
+                  <span class="field-sub-hint"><app-bi bn="ডেমো পিন: 123456" en="Demo PIN: 123456" short></app-bi></span>
                 </div>
                 <input
                   type="password"
@@ -120,7 +117,7 @@
               <!-- Court / Attached Chamber -->
               <div class="form-field">
                 <label class="field-label">
-                  সংযুক্ত আদালত বা লিগ্যাল এইড বিচারালয় · Attached Court / Forum
+                  <app-bi bn="সংযুক্ত আদালত বা লিগ্যাল এইড বিচারালয়" en="Attached Court / Forum"></app-bi>
                 </label>
                 <select
                   [(ngModel)]="selectedCourt"
@@ -128,7 +125,7 @@
                   class="form-select"
                 >
                   @for (court of courtOptions; track court) {
-                    <option [value]="court">{{ court }}</option>
+                    <option [value]="court">{{ langService.known(court) }}</option>
                   }
                 </select>
               </div>
@@ -138,11 +135,11 @@
                 <span class="identity-icon">👩‍⚖️</span>
                 <div>
                   <span class="identity-name">
-                    {{ currentSelectedProfile.nameBangla }}
+                    {{ langService.t(currentSelectedProfile.nameBangla, currentSelectedProfile.nameEnglish) }}
                   </span>
                   <span class="identity-court">
-                    {{ currentSelectedProfile.designationBangla }} ·
-                    {{ currentSelectedProfile.barAssociation }}
+                    {{ langService.t(currentSelectedProfile.designationBangla, currentSelectedProfile.designationEnglish) }} ·
+                    {{ langService.known(currentSelectedProfile.barAssociation) }}
                   </span>
                 </div>
               </div>
@@ -156,9 +153,9 @@
                 >
                   @if (isLoggingIn) {
                     <span class="spinner"></span>
-                    <span>সনদ যাচাইকরণ চলছে... · Verifying...</span>
+                    <span><app-bi bn="সনদ যাচাইকরণ চলছে..." short en="Verifying..."></app-bi></span>
                   } @else {
-                    <span>সুরক্ষিত লগইন সম্পন্ন করুন · Secure Sign In →</span>
+                    <span><app-bi bn="সুরক্ষিত লগইন সম্পন্ন করুন" en="Secure Sign In"></app-bi> →</span>
                   }
                 </button>
               </div>
@@ -168,9 +165,9 @@
           <div class="security-seal">
             <span class="ssl-tag">
               <span class="ssl-dot"></span>
-              ২৫৬-বিট SSL এনক্রিপ্টেড বিচারিক কানেকশন · 256-Bit SSL Encrypted
+              <app-bi bn="২৫৬-বিট SSL এনক্রিপ্টেড বিচারিক কানেকশন" en="256-Bit SSL Encrypted" short></app-bi>
             </span>
-            <span>বাংলাদেশ জুডিশিয়াল সার্ভিস স্ট্যান্ডার্ড · Judicial Service Standard</span>
+            <span><app-bi bn="বাংলাদেশ জুডিশিয়াল সার্ভিস স্ট্যান্ডার্ড" en="Judicial Service Standard" short></app-bi></span>
           </div>
         </div>
       </div>
@@ -179,6 +176,6 @@
 
   <!-- Official Government Footer -->
   <footer class="login-page-footer">
-    গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • জাতীয় আইনগত সহায়তা প্রদান সংস্থা (NLASO) ও প্রজেক্ট অধিকার • Government of Bangladesh & Project Odhikar Legal Tech Lab
+    <app-bi bn="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার • জাতীয় আইনগত সহায়তা প্রদান সংস্থা (NLASO) ও প্রজেক্ট অধিকার" en="Government of Bangladesh &amp; Project Odhikar Legal Tech Lab" short></app-bi>
   </footer>
 </div>

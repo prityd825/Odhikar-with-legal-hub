@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { SpeechService } from '../core/speech.service';
 import { SafetyEscalationService } from '../core/safety-escalation.service';
+import { BilingualTextComponent } from '../shared/bilingual-text.component';
 import { LanguageService } from '../core/language.service';
 import {
   ExtractedLegalData,
@@ -27,7 +28,7 @@ export interface AnswerRecord {
 @Component({
   selector: 'app-intake',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, BilingualTextComponent],
   templateUrl: './intake.component.html',
   styles: ``
 })
@@ -60,7 +61,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
   readonly incidentTourSteps: { code: string | null; text: string }[] = [
     {
       code: null,
-      text: 'কোন বিষয়ে সহায়তা চান? নিচে ছয়টি বিষয় রয়েছে। শুনুন এবং আপনার অভিযোগের বিষয়টি বেছে নিতে কার্ডে চাপ দিন।'
+      text: 'কোন বিষয়ে সহায়তা চান? নিচে ছয়টি বিষয় রয়েছে। শুনুন এবং আপনার অভিযোগের বিষয়টি বেছে নিতে কার্ডে চাপ দিন।'
     },
     {
       code: 'DOWER_MAINTENANCE',
@@ -72,7 +73,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
     },
     {
       code: 'LABOUR_WAGE',
-      text: 'তিন: বকেয়া মজুরি বা শ্রম।'
+      text: 'তিন: বকেয়া মজুরি বা শ্রম।'
     },
     {
       code: 'LAND_PROPERTY',
@@ -84,18 +85,18 @@ export class IntakeComponent implements OnInit, OnDestroy {
     },
     {
       code: 'OTHER',
-      text: 'ছয়: অন্য সমস্যা।'
+      text: 'ছয়: অন্য সমস্যা।'
     },
     {
       code: null,
-      text: 'আপনার পছন্দের বিষয়ের কার্ডটিতে চাপ দিন।'
+      text: 'আপনার পছন্দের বিষয়ের কার্ডটিতে চাপ দিন।'
     }
   ];
 
   // Step state
   readonly currentStep = signal<number>(1);
   readonly answeredCount = signal<number>(0);
-  readonly currentQuestion = signal<string>('আপনার সমস্যাটি নিজের ভাষায় বলুন।');
+  readonly currentQuestion = signal<string>('আপনার সমস্যাটি নিজের ভাষায় বলুন।');
   readonly inputText = signal<string>('');
   readonly answersHistory = signal<AnswerRecord[]>([]);
   readonly showHistory = signal<boolean>(false);
@@ -135,19 +136,19 @@ export class IntakeComponent implements OnInit, OnDestroy {
     return this.toBengaliNumber(this.currentStep());
   });
 
-  readonly bengaliAnsweredCount = computed(() => {
-    return this.toBengaliNumber(this.answeredCount());
-  });
-
-  readonly bengaliTotalQuestions = computed(() => {
-    const total = this.totalQuestions();
-    return total != null && total > 0 ? this.toBengaliNumber(total) : null;
+  // Legal right shown on screen (voice playback always uses the Bangla text)
+  readonly legalRightText = computed(() => {
+    const item = this.incidents().find(i => i.code === this.selectedCode());
+    return this.langService.t(
+      this.currentLegalRight(),
+      item?.rightShortEn || (item ? '' : 'Dower is a legally recoverable entitlement.')
+    );
   });
 
   // Dynamic Legal Right statement
   readonly currentLegalRight = computed(() => {
     const item = this.incidents().find(i => i.code === this.selectedCode());
-    return item?.rightShort || 'দেনমোহর একটি আইনত আদায়যোগ্য পাওনা।';
+    return item?.rightShort || 'দেনমোহর একটি আইনত আদায়যোগ্য পাওনা।';
   });
 
   readonly currentIncidentRight = computed(() => {
@@ -158,7 +159,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
     const code = this.selectedCode();
     const rule = (code ? RULES[code] : null) || RULES['DOWER_MAINTENANCE'] || RULES['OTHER'];
     return rule?.next || [
-      'নিকাহনামা ও পরিচয়পত্র প্রস্তুত রাখুন।',
+      'নিকাহনামা ও পরিচয়পত্র প্রস্তুত রাখুন।',
       'নিকটস্থ লিগ্যাল এইড অফিসে যোগাযোগ করুন।'
     ];
   });
@@ -217,9 +218,9 @@ export class IntakeComponent implements OnInit, OnDestroy {
       branchBn: 'ঢাকা জজ কোর্ট ভবন শাখা',
       district: 'ঢাকা',
       districtBn: 'ঢাকা',
-      schedule: 'বুধবার, সকাল ১০টায়',
-      scheduleBn: 'বুধবার, সকাল ১০টায়',
-      addressBn: 'জেলা ও দায়রা জজ আদালত প্রাঙ্গণ, ঢাকা',
+      schedule: 'বুধবার, সকাল ১০টায়',
+      scheduleBn: 'বুধবার, সকাল ১০টায়',
+      addressBn: 'জেলা ও দায়রা জজ আদালত প্রাঙ্গণ, ঢাকা',
       phone: '১৬৪৩০'
     };
     this.clinics.set([fallback]);
@@ -240,7 +241,9 @@ export class IntakeComponent implements OnInit, OnDestroy {
                 bn: cat.name || defaultDef?.bn || cat.code,
                 en: cat.nameEn || defaultDef?.en || cat.code,
                 description: cat.description || defaultDef?.description || '',
-                rightShort: defaultDef?.rightShort || 'আইনি সহায়তার জন্য আপনার অধিকার সংরক্ষিত রয়েছে।',
+                descriptionEn: defaultDef?.descriptionEn,
+                rightShortEn: defaultDef?.rightShortEn,
+                rightShort: defaultDef?.rightShort || 'আইনি সহায়তার জন্য আপনার অধিকার সংরক্ষিত রয়েছে।',
                 icon: cat.icon || defaultDef?.icon || 'scale'
               };
             });
@@ -332,7 +335,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
       section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    const warningSpeech = 'কথা বলার আগে অনুগ্রহ করে উপরের তালিকা থেকে আপনার সমস্যার বিষয়টি বেছে নিন। অপশনগুলো শুনতে "শুনুন" বাটনে চাপ দিন।';
+    const warningSpeech = 'কথা বলার আগে অনুগ্রহ করে উপরের তালিকা থেকে আপনার সমস্যার বিষয়টি বেছে নিন। অপশনগুলো শুনতে "শুনুন" বাটনে চাপ দিন।';
     this.speechService.speak(warningSpeech, 0.9, () => {
       if (!this.selectedCode()) {
         this.startIncidentVoiceTour();
@@ -341,7 +344,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
   }
 
   selectIncident(item: IncidentDefinition): void {
-    if (this.answeredCount() > 0 && !confirm('নতুন বিষয় নির্বাচন করলে পূর্বের উত্তরগুলো রিসেট হবে। আপনি কি পরিবর্তন করতে চান?')) {
+    if (this.answeredCount() > 0 && !confirm('নতুন বিষয় নির্বাচন করলে পূর্বের উত্তরগুলো রিসেট হবে। আপনি কি পরিবর্তন করতে চান?')) {
       return;
     }
     this.stopIncidentVoiceTour();
@@ -364,7 +367,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
   }
 
   speakCurrentQuestion(): void {
-    const q = !this.selectedCode() ? "কথা বলার আগে অনুগ্রহ করে উপরের তালিকা থেকে আপনার সমস্যার বিষয়টি বেছে নিন।" : this.currentQuestion();
+    const q = !this.selectedCode() ? "কথা বলার আগে অনুগ্রহ করে উপরের তালিকা থেকে আপনার সমস্যার বিষয়টি বেছে নিন।" : this.currentQuestion();
     if (this.speechService.isSpeakingText(q)) {
       this.speechService.stopSpeaking();
     } else {
@@ -428,9 +431,9 @@ export class IntakeComponent implements OnInit, OnDestroy {
         this.isSafetyEscalated.set(true);
         const clinic = this.selectedClinic();
         const clinicPhone = clinic?.phone || clinic?.contactNumber || '০১৭০৩-৫৬৯৯৮৮';
-        const clinicName = clinic?.nameBn || clinic?.name || 'আইন সহায়তা কেন্দ্র';
+        const clinicName = clinic?.nameBn || clinic?.name || 'আইন সহায়তা কেন্দ্র';
         this.safetyService.triggerEscalation(
-          `কথোপকথনে সম্ভাব্য সহিংসতা ও তাৎক্ষণিক বিপদের ঝুঁকি সনাক্ত হয়েছে ("${dangerSignal}")।`,
+          `কথোপকথনে সম্ভাব্য সহিংসতা ও তাৎক্ষণিক বিপদের ঝুঁকি সনাক্ত হয়েছে ("${dangerSignal}")।`,
           clinicPhone,
           clinicName
         );
@@ -519,9 +522,9 @@ export class IntakeComponent implements OnInit, OnDestroy {
       this.isSafetyEscalated.set(true);
       const clinic = this.selectedClinic();
       const clinicPhone = clinic?.phone || clinic?.contactNumber || '০১৭০৩-৫৬৯৯৮৮';
-      const clinicName = clinic?.nameBn || clinic?.name || 'আইন সহায়তা কেন্দ্র';
+      const clinicName = clinic?.nameBn || clinic?.name || 'আইন সহায়তা কেন্দ্র';
       this.safetyService.triggerEscalation(
-        `কথোপকথনে সম্ভাব্য সহিংসতা ও তাৎক্ষণিক বিপদের ঝুঁকি সনাক্ত হয়েছে ("${dangerSignal}")।`,
+        `কথোপকথনে সম্ভাব্য সহিংসতা ও তাৎক্ষণিক বিপদের ঝুঁকি সনাক্ত হয়েছে ("${dangerSignal}")।`,
         clinicPhone,
         clinicName
       );
@@ -537,7 +540,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
 
     const formData = new FormData();
     formData.append('text', text);
-    formData.append('incidentType', this.selectedIncident() || 'সাধারণ আইনি সহায়তা');
+    formData.append('incidentType', this.selectedIncident() || 'সাধারণ আইনি সহায়তা');
     formData.append('categoryCode', this.selectedCode() || 'OTHER');
     if (this.conversationId()) {
       formData.append('conversationId', this.conversationId()!);
@@ -561,7 +564,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
       error: (err) => {
         this.isLoading.set(false);
         console.error('Submit answer error:', err);
-        const detail = err.error?.message || err.message || 'সার্ভারের সাথে সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+        const detail = err.error?.message || err.message || 'সার্ভারের সাথে সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
         this.errorMessage.set(detail);
       }
     });
@@ -583,7 +586,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
     if (typedText) {
       formData.append('text', typedText);
     }
-    formData.append('incidentType', this.selectedIncident() || 'সাধারণ আইনি সহায়তা');
+    formData.append('incidentType', this.selectedIncident() || 'সাধারণ আইনি সহায়তা');
     formData.append('categoryCode', this.selectedCode() || 'OTHER');
     if (this.conversationId()) {
       formData.append('conversationId', this.conversationId()!);
@@ -596,7 +599,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
         this.isLoading.set(false);
         this.conversationId.set(response.conversationId);
 
-        const transcript = response.userTranscript?.trim() || typedText || 'ভয়েস বার্তা';
+        const transcript = response.userTranscript?.trim() || typedText || 'ভয়েস বার্তা';
 
         this.answersHistory.update(prev => [
           ...prev,
@@ -639,7 +642,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
       error: (sumErr) => {
         console.error('Summary generation error:', sumErr);
         this.isGeneratingDraft.set(false);
-        this.errorMessage.set('কেস সামারি প্রস্তুত করতে সমস্যা হয়েছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।');
+        this.errorMessage.set('কেস সামারি প্রস্তুত করতে সমস্যা হয়েছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।');
       }
     });
   }
@@ -667,7 +670,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
       this.stopVoiceRecording();
       this.speechService.stopSpeaking();
 
-      const reason = response.safetyReason || 'শারীরিক নির্যাতন, আক্রমণ বা জীবননাশের তাৎক্ষণিক ঝুঁকি সনাক্ত হয়েছে।';
+      const reason = response.safetyReason || 'শারীরিক নির্যাতন, আক্রমণ বা জীবননাশের তাৎক্ষণিক ঝুঁকি সনাক্ত হয়েছে।';
       this.safetyReason.set(reason);
       if (response.alertInformation) {
         this.alertInformation.set(response.alertInformation);
@@ -675,7 +678,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
 
       const clinic = this.selectedClinic();
       const clinicPhone = clinic?.phone || clinic?.contactNumber || '০১৭০৩-৫৬৯৯৮৮';
-      const clinicName = clinic?.nameBn || clinic?.name || 'আইন সহায়তা কেন্দ্র';
+      const clinicName = clinic?.nameBn || clinic?.name || 'আইন সহায়তা কেন্দ্র';
 
       this.safetyService.triggerEscalation(reason, clinicPhone, clinicName);
       return;
@@ -730,10 +733,10 @@ export class IntakeComponent implements OnInit, OnDestroy {
     const right = this.currentIncidentRight();
     const steps = this.currentActionSteps().join('। ');
     const clinic = this.selectedClinic();
-    const clinicName = clinic?.nameBn || clinic?.name || clinic?.branchBn || 'নিকটতম আইন সহায়তা কেন্দ্র';
-    const clinicSchedule = clinic?.scheduleBn || clinic?.schedule || 'বুধবার, সকাল ১০টায়';
+    const clinicName = clinic?.nameBn || clinic?.name || clinic?.branchBn || 'নিকটতম আইন সহায়তা কেন্দ্র';
+    const clinicSchedule = clinic?.scheduleBn || clinic?.schedule || 'বুধবার, সকাল ১০টায়';
 
-    const fullText = `অধিকার: ${right}। সম্ভাব্য পথ: ${steps}। রেফারেল: ${clinicName}, ${clinicSchedule}। আপনার তথ্য আগেই পাঠানো হয়েছে। পুনরায় নতুন আবেদন করতে নিচের সবুজ বাটনে চাপ দিন।`;
+    const fullText = `অধিকার: ${right}। সম্ভাব্য পথ: ${steps}। রেফারেল: ${clinicName}, ${clinicSchedule}। আপনার তথ্য আগেই পাঠানো হয়েছে। পুনরায় নতুন আবেদন করতে নিচের সবুজ বাটনে চাপ দিন।`;
     this.speechService.speak(fullText);
   }
 
@@ -742,7 +745,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
   }
 
   startNewApplication(): void {
-    this.speechService.speak('নতুন আবেদন শুরু করা হচ্ছে। অনুগ্রহ করে আপনার অভিযোগের বিষয়টি নির্বাচন করুন।', 0.9, () => {
+    this.speechService.speak('নতুন আবেদন শুরু করা হচ্ছে। অনুগ্রহ করে আপনার অভিযোগের বিষয়টি নির্বাচন করুন।', 0.9, () => {
       this.startIncidentVoiceTour();
     });
     this.resetIntake(true);
@@ -754,9 +757,9 @@ export class IntakeComponent implements OnInit, OnDestroy {
   confirmReferral(): void {
     this.isReferralConfirmed.set(true);
     const clinic = this.selectedClinic();
-    const clinicName = clinic?.nameBn || clinic?.name || clinic?.branchBn || 'আইন সহায়তা কেন্দ্র';
-    const time = clinic?.scheduleBn || clinic?.schedule || 'বুধবার, সকাল ১০টায়';
-    this.speechService.speak(`আপনার রেফারেল সফলভাবে নিশ্চিত করা হয়েছে। ${clinicName}-এ ${time} উপস্থিত থাকার অনুরোধ করা হচ্ছে।`);
+    const clinicName = clinic?.nameBn || clinic?.name || clinic?.branchBn || 'আইন সহায়তা কেন্দ্র';
+    const time = clinic?.scheduleBn || clinic?.schedule || 'বুধবার, সকাল ১০টায়';
+    this.speechService.speak(`আপনার রেফারেল সফলভাবে নিশ্চিত করা হয়েছে। ${clinicName}-এ ${time} উপস্থিত থাকার অনুরোধ করা হচ্ছে।`);
   }
 
   goBack(): void {
@@ -774,7 +777,7 @@ export class IntakeComponent implements OnInit, OnDestroy {
     this.answeredCount.set(0);
     this.totalQuestions.set(null);
     this.isReferralConfirmed.set(false);
-    this.currentQuestion.set('আপনার সমস্যাটি নিজের ভাষায় বলুন।');
+    this.currentQuestion.set('আপনার সমস্যাটি নিজের ভাষায় বলুন।');
     this.inputText.set('');
     this.answersHistory.set([]);
     this.isSafetyEscalated.set(false);

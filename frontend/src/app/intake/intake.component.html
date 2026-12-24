@@ -2,7 +2,7 @@
   <!-- Top Navigation Header -->
   <header class="topbar">
     <div class="flex items-center gap-3.5">
-      <div class="brand-crest mini-crest" routerLink="/" style="cursor: pointer;" title="মূল পাতায় যান">
+      <div class="brand-crest mini-crest" routerLink="/" style="cursor: pointer;" [title]="langService.t('মূল পাতায় যান', 'Go to home page')">
         <svg class="crest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
           <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
@@ -14,9 +14,9 @@
       <div>
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <p class="eyebrow">প্রকল্প অধিকার · PROJECT ODHIKAR</p>
+          <p class="eyebrow"><app-bi bn="প্রকল্প অধিকার" en="Project Odhikar" short></app-bi></p>
         </div>
-        <h1>অধিকার · নাগরিক আইনি সহায়তা আবেদন <span class="text-sm font-medium text-slate-500 block sm:inline">· Citizen Legal Intake</span></h1>
+        <h1><app-bi bn="নাগরিক আইনি সহায়তা আবেদন" en="Citizen Legal Intake"></app-bi></h1>
       </div>
     </div>
 
@@ -28,19 +28,17 @@
           class="lang-btn"
           [class.active]="langService.currentLang() === 'both'"
           (click)="langService.setLang('both')"
-          title="উভয় ভাষায় দেখুন · View Both Languages"
+          [title]="langService.t('উভয় ভাষায় দেখুন', 'View Both Languages')"
         >
-          <span class="lang-flag">🌐</span>
-          <span>উভয় · Both</span>
+          <span>উভয় / Both</span>
         </button>
         <button
           type="button"
           class="lang-btn"
           [class.active]="langService.currentLang() === 'bn'"
           (click)="langService.setLang('bn')"
-          title="শুধুমাত্র বাংলায় দেখুন"
+          [title]="langService.t('শুধুমাত্র বাংলায় দেখুন', 'View in Bangla only')"
         >
-          <span class="lang-flag">🇧🇩</span>
           <span>বাংলা</span>
         </button>
         <button
@@ -50,16 +48,15 @@
           (click)="langService.setLang('en')"
           title="Switch to English interface"
         >
-          <span class="lang-flag">🇬🇧</span>
           <span>English</span>
         </button>
       </div>
 
-      <a href="tel:16430" class="helpline-pill hidden sm:flex" title="সরকারি আইনি সহায়তা হটলাইন | Free Legal Helpline">
-        <span>📞 {{ langService.currentLang() === 'en' ? '16430' : (langService.currentLang() === 'bn' ? '১৬৪৩০' : '16430 / ১৬৪৩০') }}</span>
+      <a href="tel:16430" class="helpline-pill hidden sm:flex" [title]="langService.t('সরকারি আইনি সহায়তা হটলাইন', 'Free Legal Helpline')">
+        <span>📞 <app-bi short bn="১৬৪৩০" en="16430"></app-bi></span>
       </a>
-      <a class="secondary-btn flex items-center gap-1.5 cursor-pointer" routerLink="/" title="মূল পাতায় ফিরে যান | Back to Home">
-        <span>← {{ langService.t('মূল পাতা', 'Home') }}</span>
+      <a class="secondary-btn flex items-center gap-1.5 cursor-pointer" routerLink="/" [title]="langService.t('মূল পাতায় ফিরে যান', 'Back to Home')">
+        <span>← <app-bi bn="মূল পাতা" en="Home" short></app-bi></span>
       </a>
     </div>
   </header>
@@ -70,32 +67,32 @@
       <div>
         <div class="inline-flex items-center gap-2 bg-emerald-900/60 border border-emerald-500/30 text-emerald-200 px-3 py-1 rounded-full text-xs font-semibold mb-3">
           <span>🏛️</span>
-          <span>{{ langService.currentLang() === 'en' ? 'Citizen Legal Aid Desk' : 'নাগরিক সহায়তা ডেস্ক' }}</span>
+          <span><app-bi short bn="নাগরিক সহায়তা ডেস্ক" en="Citizen Legal Aid Desk"></app-bi></span>
         </div>
-        <h2>{{ langService.currentLang() === 'en' ? 'Describe Your Legal Issue' : 'আপনার কথা বাংলায় বলুন' }}</h2>
-        <p>{{ langService.currentLang() === 'en' ? 'No complex legal terminology required.' : 'জটিল আইনি পরিভাষা জানার কোনো প্রয়োজন নেই।' }}</p>
-        <p>{{ langService.currentLang() === 'en' ? 'Speak naturally in English or Bengali, or type your complaint.' : 'নিজের সহজ ভাষায় বলুন, টাইপ করুন অথবা মাইক্রোফোনে কথা রেকর্ড করুন।' }}</p>
+        <h2><app-bi bn="আপনার কথা বাংলায় বলুন" en="Describe Your Legal Issue"></app-bi></h2>
+        <p><app-bi bn="জটিল আইনি পরিভাষা জানার কোনো প্রয়োজন নেই।" en="No complex legal terminology required."></app-bi></p>
+        <p><app-bi bn="নিজের সহজ ভাষায় বলুন, টাইপ করুন অথবা মাইক্রোফোনে কথা রেকর্ড করুন।" en="Speak naturally in English or Bengali, or type your complaint."></app-bi></p>
 
         <div class="side-steps-container mt-6 space-y-3">
           <div class="side-step-item" [class.step-active]="!isComplete() && !selectedCode()">
-            <div class="step-dot">1</div>
+            <div class="step-dot">{{ langService.num(1) }}</div>
             <div class="step-text">
-              <span class="step-title">{{ langService.currentLang() === 'en' ? 'Category Selection' : 'বিষয় নির্বাচন' }}</span>
-              <span class="step-sub">{{ langService.currentLang() === 'en' ? 'Choose your legal issue' : 'আইনি সমস্যা বেছে নিন' }}</span>
+              <span class="step-title"><app-bi bn="বিষয় নির্বাচন" en="Category Selection"></app-bi></span>
+              <span class="step-sub"><app-bi short bn="আইনি সমস্যা বেছে নিন" en="Choose your legal issue"></app-bi></span>
             </div>
           </div>
           <div class="side-step-item" [class.step-active]="!isComplete() && selectedCode()">
-            <div class="step-dot">2</div>
+            <div class="step-dot">{{ langService.num(2) }}</div>
             <div class="step-text">
-              <span class="step-title">{{ langService.currentLang() === 'en' ? 'Voice & Facts' : 'বক্তব্য ও তথ্য' }}</span>
-              <span class="step-sub">{{ langService.currentLang() === 'en' ? 'Answer questions by voice or text' : 'প্রশ্নের উত্তর মুখে বা লিখে জানান' }}</span>
+              <span class="step-title"><app-bi bn="বক্তব্য ও তথ্য" en="Voice &amp; Facts"></app-bi></span>
+              <span class="step-sub"><app-bi short bn="প্রশ্নের উত্তর মুখে বা লিখে জানান" en="Answer questions by voice or text"></app-bi></span>
             </div>
           </div>
           <div class="side-step-item" [class.step-active]="isComplete()">
-            <div class="step-dot">3</div>
+            <div class="step-dot">{{ langService.num(3) }}</div>
             <div class="step-text">
-              <span class="step-title">{{ langService.currentLang() === 'en' ? 'Legal Rights & Draft' : 'আইনি অধিকার ও ড্রাফট' }}</span>
-              <span class="step-sub">{{ langService.currentLang() === 'en' ? 'Referral clinic & court petition' : 'রেফারেল ও দরখাস্ত প্রস্তুত' }}</span>
+              <span class="step-title"><app-bi bn="আইনি অধিকার ও ড্রাফট" en="Legal Rights &amp; Draft"></app-bi></span>
+              <span class="step-sub"><app-bi short bn="রেফারেল ও দরখাস্ত প্রস্তুত" en="Referral clinic &amp; court petition"></app-bi></span>
             </div>
           </div>
         </div>
@@ -104,9 +101,9 @@
       <div class="trust-note-box mt-6 p-3.5 bg-emerald-950/60 rounded-xl border border-emerald-500/20 text-xs text-emerald-200/90 leading-relaxed">
         <div class="flex items-center gap-2 mb-1 text-emerald-300 font-bold">
           <span>🔒</span>
-          <span>{{ langService.currentLang() === 'en' ? 'Completely Safe & Confidential' : 'সম্পূর্ণ সুরক্ষিত ও গোপনীয়' }}</span>
+          <span><app-bi short bn="সম্পূর্ণ সুরক্ষিত ও গোপনীয়" en="Completely Safe &amp; Confidential"></app-bi></span>
         </div>
-        <span>{{ langService.currentLang() === 'en' ? 'Legal Aid: 16430 · Emergency Police: 999 · Women & Child: 109' : 'জাতীয় লিগ্যাল এইড: ১৬৪৩০ · জরুরি পুলিশ সহায়তা: ৯৯৯ · নারী ও শিশু সেল: ১০৯' }}</span>
+        <span><app-bi short bn="জাতীয় লিগ্যাল এইড: ১৬৪৩০ · জরুরি পুলিশ সহায়তা: ৯৯৯ · নারী ও শিশু সেল: ১০৯" en="Legal Aid: 16430 · Emergency Police: 999 · Women &amp; Child: 109"></app-bi></span>
       </div>
     </aside>
 
@@ -116,22 +113,22 @@
       @if (!isComplete()) {
       <div id="incident-selection-section" class="section-heading">
         <div>
-          <p class="eyebrow">{{ langService.currentLang() === 'en' ? 'Step 1: Choose Legal Category' : 'প্রথমে বিষয় নির্বাচন' }}</p>
+          <p class="eyebrow"><app-bi bn="প্রথমে বিষয় নির্বাচন" en="Step 1: Choose Legal Category" short></app-bi></p>
           <div class="flex items-center gap-3 flex-wrap">
-            <h2>{{ langService.currentLang() === 'en' ? 'What is your legal issue?' : 'কোন বিষয়ে সহায়তা চান?' }}</h2>
+            <h2><app-bi bn="কোন বিষয়ে সহায়তা চান?" en="What is your legal issue?"></app-bi></h2>
             <button type="button" (click)="toggleIncidentVoiceTour()" class="incident-voice-tour-btn"
               [class.active]="isSpeakingIncidentTour()" title="Listen to options">
               <span>{{ isSpeakingIncidentTour() ? '⏹️' : '🔊' }}</span>
-              <span>{{ isSpeakingIncidentTour() ? (langService.currentLang() === 'en' ? 'Stop Audio' : 'ভয়েস বন্ধ') : (langService.currentLang() === 'en' ? 'Audio Tour' : 'ভয়েসে শুনুন') }}</span>
+              <span>{{ isSpeakingIncidentTour() ? langService.t('ভয়েস বন্ধ', 'Stop audio') : langService.t('ভয়েসে শুনুন', 'Audio tour') }}</span>
             </button>
           </div>
         </div>
         <span class="count">
-          {{ bengaliAnsweredCount() }}
-          @if (bengaliTotalQuestions()) {
-          /{{ bengaliTotalQuestions() }}
+          {{ langService.num(answeredCount()) }}
+          @if (totalQuestions()) {
+          /{{ langService.num(totalQuestions()!) }}
           }
-          {{ langService.currentLang() === 'en' ? 'answered' : 'উত্তর সম্পন্ন' }}
+          <app-bi short bn="উত্তর সম্পন্ন" en="answered"></app-bi>
         </span>
       </div>
 
@@ -139,11 +136,11 @@
       <div class="incident-warning-bar animate-fade-in">
         <div class="warning-text">
           <span>⚠️</span>
-          <span>{{ langService.currentLang() === 'en' ? 'Please select an issue category from the list below before speaking.' : 'কথা বলার আগে দয়া করে নিচের তালিকা থেকে আপনার সমস্যার ধরনটি বেছে নিন।' }}</span>
+          <span><app-bi bn="কথা বলার আগে দয়া করে নিচের তালিকা থেকে আপনার সমস্যার ধরনটি বেছে নিন।" en="Please select an issue category from the list below before speaking." short></app-bi></span>
         </div>
         <button type="button" (click)="startIncidentVoiceTour()" class="warning-listen-btn">
           <span>🔊</span>
-          <span>{{ langService.currentLang() === 'en' ? 'Audio Tour' : 'ভয়েসে শুনুন' }}</span>
+          <span><app-bi bn="ভয়েসে শুনুন" en="Audio Tour" short></app-bi></span>
         </button>
       </div>
       }
@@ -154,7 +151,7 @@
           [class.selected]="selectedCode() === item.code"
           [class.speaking-highlight]="highlightedIncidentCode() === item.code" (click)="selectIncident(item)">
           <div class="incident-card-top">
-            <strong>{{ langService.t(item.bn, item.en) }}</strong>
+            <strong><app-bi [bn]="item.bn" [en]="item.en"></app-bi></strong>
             <button type="button" class="mini-speaker-btn" (click)="speakSingleIncident(item, $event)"
               title="Listen in Bengali">
               🔊
@@ -177,7 +174,7 @@
               d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
           </svg>
           <span>{{
-            speechService.isSpeaking() ? "থামান · Stop" : "আবার শুনুন · Replay"
+            speechService.isSpeaking() ? langService.t('থামান', 'Stop') : langService.t('আবার শুনুন', 'Replay')
             }}</span>
         </button>
       </div>
@@ -187,17 +184,17 @@
           <!-- ৪ · অধিকার Section -->
           <div>
             <h3 class="rr-section-heading">
-              <span>আইনি অধিকার · Legal Rights & Safeguards</span>
+              <span><app-bi bn="আইনি অধিকার" en="Legal Rights &amp; Safeguards"></app-bi></span>
             </h3>
 
             <!-- Right Statement Box (Sharp corners) -->
             <div class="rr-box">
-              {{ currentIncidentRight() }}
+              {{ legalRightText() }}
             </div>
 
             <!-- Potential Paths Box (Rounded corners) -->
             <div class="rr-box-rounded">
-              <strong class="rr-box-title">সম্ভাব্য করণীয় পথ · Action Steps:</strong>
+              <strong class="rr-box-title"><app-bi bn="সম্ভাব্য করণীয় পথ" en="Action Steps"></app-bi></strong>
               <div class="space-y-1.5 text-[#0a2e50]">
                 @for (step of currentActionSteps(); track step) {
                 <div class="rr-step-item">
@@ -217,11 +214,11 @@
           <!-- ৫ · রেফারেল Section -->
           <div>
             <h3 class="rr-section-heading">
-              <span>আইন সহায়তা কেন্দ্র রেফারেল · Legal Aid Referral</span>
+              <span><app-bi bn="আইন সহায়তা কেন্দ্র রেফারেল" en="Legal Aid Referral"></app-bi></span>
             </h3>
 
             <!-- Clinic Center Header Box (Sharp corners) -->
-            <div class="rr-box">নিকটতম সরকারি আইন সহায়তা কেন্দ্র · Designated Legal Aid Clinic</div>
+            <div class="rr-box"><app-bi bn="নিকটতম সরকারি আইন সহায়তা কেন্দ্র" en="Designated Legal Aid Clinic"></app-bi></div>
 
             <!-- Branch & Visiting Time Box (Sharp corners) -->
             <div class="rr-box mt-3">
@@ -230,7 +227,7 @@
                 selectedClinic()?.name ||
                 selectedClinic()?.nameBn ||
                 selectedClinic()?.branchBn ||
-                "শাখার নাম"
+                langService.t('শাখার নাম', 'Branch name')
                 }}]
               </strong>
               <div class="text-[#0a2e50] mt-1 font-normal">
@@ -238,32 +235,32 @@
                 selectedClinic()?.availableSlotsBn?.[0] ||
                 selectedClinic()?.scheduleBn ||
                 selectedClinic()?.operatingHours ||
-                "বুধবার, সকাল ১০টায়"
+                langService.t('বুধবার, সকাল ১০টায়', 'Wednesday, 10:00 AM')
                 }}
               </div>
             </div>
 
             <!-- Dispatch Notice Box (Sharp corners) -->
-            <div class="rr-box mt-3">আপনার আবেদনের তথ্য সরাসরি সংশ্লিষ্ট আইন সহায়তা কেন্দ্রে সংরক্ষিত হয়েছে · Case Dispatch Confirmed.</div>
+            <div class="rr-box mt-3"><app-bi bn="আপনার আবেদনের তথ্য সরাসরি সংশ্লিষ্ট আইন সহায়তা কেন্দ্রে সংরক্ষিত হয়েছে" en="Case Dispatch Confirmed."></app-bi></div>
           </div>
 
           <!-- Horizontal Divider -->
           <hr class="rr-divider" />
 
-          <!-- পুনরায় নতুন আবেদন (New Apply) Section -->
+          <!-- পুনরায় নতুন আবেদন (New Apply) Section -->
           <div class="rr-new-apply-section">
             <div class="flex items-center gap-3">
               <button
                 type="button"
                 (click)="speakNewApplyVoiceGuidance()"
                 class="rr-speaker-icon-btn"
-                title="ভয়েস নির্দেশ শুনুন | Voice Guidance"
+                [title]="langService.t('ভয়েস নির্দেশ শুনুন', 'Voice Guidance')"
               >
                 <span>🔊</span>
               </button>
               <div class="rr-new-apply-text">
-                <strong>পুনরায় নতুন আবেদন · New Intake</strong>
-                <span>নতুন আবেদন করতে এই সবুজ বাটনে চাপ দিন · Click to restart</span>
+                <strong><app-bi bn="পুনরায় নতুন আবেদন" en="New Intake"></app-bi></strong>
+                <span><app-bi bn="নতুন আবেদন করতে এই সবুজ বাটনে চাপ দিন" en="Click to restart"></app-bi></span>
               </div>
             </div>
 
@@ -272,10 +269,10 @@
               id="btn-new-apply"
               (click)="startNewApplication()"
               class="btn-new-apply-green"
-              title="নতুন আবেদন শুরু করতে চাপ দিন | Start New Application"
+              [title]="langService.t('নতুন আবেদন শুরু করতে চাপ দিন', 'Start New Application')"
             >
               <span class="text-base">📝</span>
-              <span>নতুন আবেদন করুন · Apply New</span>
+              <span><app-bi bn="নতুন আবেদন করুন" en="Apply New" short></app-bi></span>
             </button>
           </div>
         </div>
@@ -287,19 +284,24 @@
       <div class="question-card">
         <div class="question-top">
           <div class="flex items-center gap-3">
-            <div class="question-number">{{ currentStep() }}</div>
+            <div class="question-number">{{ langService.num(currentStep()) }}</div>
             <div>
               <div class="flex items-center gap-2">
-                <p class="eyebrow">নিরাপদ প্রশ্ন · Question</p>
+                <p class="eyebrow"><app-bi bn="নিরাপদ প্রশ্ন" en="Question" short></app-bi></p>
                 @if (speechService.isSpeakingText(currentQuestion())) {
                 <span
                   class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full animate-pulse border border-emerald-300">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span>
-                  ভয়েসে বলা হচ্ছে... · Speaking
+                  <app-bi short bn="ভয়েসে বলা হচ্ছে..." en="Speaking"></app-bi>
                 </span>
                 }
               </div>
-              <h3>{{ !selectedCode() ? "কোন বিষয়ে সহায়তা চান? প্রথমে উপরে বিষয় নির্বাচন করুন · Select category above" : currentQuestion() }}
+              <h3>
+                @if (!selectedCode()) {
+                  <app-bi bn="প্রথমে উপরে আপনার সমস্যার বিষয় নির্বাচন করুন" en="First, select your legal issue above"></app-bi>
+                } @else {
+                  {{ langService.known(currentQuestion()) }}
+                }
               </h3>
             </div>
           </div>
@@ -308,29 +310,29 @@
               [class.bg-emerald-50]="autoTtsEnabled()" [class.border-emerald-400]="autoTtsEnabled()"
               (click)="toggleAutoTts()" [title]="
                   autoTtsEnabled()
-                    ? 'স্বয়ংক্রিয় ভয়েস সক্রিয় রয়েছে (ক্লিক করে বন্ধ করুন)'
-                    : 'স্বয়ংক্রিয় ভয়েস বন্ধ রয়েছে (ক্লিক করে চালু করুন)'
+                    ? langService.t('স্বয়ংক্রিয় ভয়েস চালু (বন্ধ করতে ক্লিক করুন)', 'Automatic voice is on (click to turn off)')
+                    : langService.t('স্বয়ংক্রিয় ভয়েস বন্ধ (চালু করতে ক্লিক করুন)', 'Automatic voice is off (click to turn on)')
                 ">
               <span>{{
-                autoTtsEnabled() ? "🔊 ভয়েস চালু · ON" : "🔇 ভয়েস বন্ধ · OFF"
+                autoTtsEnabled() ? '🔊 ' + langService.t('ভয়েস চালু', 'Voice on') : '🔇 ' + langService.t('ভয়েস বন্ধ', 'Voice off')
                 }}</span>
             </button>
             <button type="button" class="secondary-btn" (click)="speakCurrentQuestion()" [title]="
                   speechService.isSpeakingText(currentQuestion())
-                    ? 'থামান'
-                    : 'প্রশ্নটি বাংলায় শুনুন'
+                    ? langService.t('থামান', 'Stop')
+                    : langService.t('প্রশ্নটি বাংলায় শুনুন', 'Listen to the question in Bangla')
                 ">
               {{
               speechService.isSpeakingText(currentQuestion())
-              ? "⏹️ থামান · Stop"
-              : "🔊 শুনুন · Listen"
+              ? '⏹️ ' + langService.t('থামান', 'Stop')
+              : '🔊 ' + langService.t('শুনুন', 'Listen')
               }}
             </button>
           </div>
         </div>
 
         <textarea [ngModel]="inputText()" (ngModelChange)="inputText.set($event)" (keydown)="onEnterPress($event)"
-          [placeholder]="selectedCode() ? 'এখানে লিখুন বা নিচে কথা বলুন... / Type here or speak in Bengali or English...' : '⚠️ কথা বলার আগে প্রথমে উপরে আপনার সমস্যার ধরন নির্বাচন করুন... / Select category first...'"
+          [placeholder]="selectedCode() ? langService.t('এখানে লিখুন বা নিচের মাইক্রোফোনে কথা বলুন...', 'Type here, or speak using the microphone below...') : langService.t('প্রথমে উপরে আপনার সমস্যার ধরন নির্বাচন করুন...', 'Select a legal issue above first...')"
           [disabled]="isLoading() || isSafetyEscalated() || isComplete() || !selectedCode()"></textarea>
 
         <div class="voice-row">
@@ -340,27 +342,27 @@
             [disabled]="isLoading() || isSafetyEscalated() || isComplete()">
             @if (speechService.isRecording() || speechService.isListening()) {
             <span class="text-base">⏹️</span>
-            <span>কথা বলা শেষ · Done</span>
+            <span><app-bi bn="কথা বলা শেষ" en="Done" short></app-bi></span>
             } @else if (!selectedCode()) {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="shrink-0" aria-hidden="true">
               <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
               <path
                 d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
             </svg>
-            <span>প্রথমে বিষয় নির্বাচন করুন · Select Category</span>
+            <span><app-bi short bn="প্রথমে বিষয় নির্বাচন করুন" en="Select Category"></app-bi></span>
             } @else {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="shrink-0" aria-hidden="true">
               <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
               <path
                 d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
             </svg>
-            <span>মাইক্রোফোনে বলুন · Speak in Mic</span>
+            <span><app-bi short bn="মাইক্রোফোনে বলুন" en="Speak in Mic"></app-bi></span>
             }
           </button>
 
           <button type="button" class="secondary-btn" (click)="skipOrDontKnow()"
             [disabled]="isLoading() || isSafetyEscalated() || isComplete() || !selectedCode()">
-            জানি না / বাদ দিন · Skip
+            <app-bi bn="জানি না / বাদ দিন" en="Skip" short></app-bi>
           </button>
 
           <button type="button" class="primary-btn" (click)="submitAnswer()" [disabled]="
@@ -369,7 +371,7 @@
                 isComplete() ||
                 (!selectedCode() || (!inputText().trim() && !speechService.isRecording()))
               ">
-            {{ isLoading() ? "যাচাই হচ্ছে... · Checking" : "জমা দিন · Submit" }}
+            {{ isLoading() ? langService.t('যাচাই হচ্ছে...', 'Checking...') : langService.t('জমা দিন', 'Submit') }}
           </button>
         </div>
 
@@ -378,7 +380,7 @@
         <div
           class="mt-3 p-2.5 bg-red-50 border border-red-200 text-red-900 rounded-xl text-xs flex items-center gap-2 animate-pulse">
           <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
-          <span class="font-medium">রেকর্ডিং হচ্ছে... কথা বলুন (সরাসরি টেক্সটবক্সে যুক্ত হবে)</span>
+          <span class="font-medium"><app-bi bn="রেকর্ডিং হচ্ছে... কথা বলুন (সরাসরি টেক্সটবক্সে যুক্ত হবে)" en="Recording... please speak (text is added to the box above)"></app-bi></span>
         </div>
         }
 
@@ -391,7 +393,7 @@
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce [animation-delay:0.2s]"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-bounce [animation-delay:0.4s]"></span>
           </div>
-          <span class="font-medium">অধিকার এআই পর্যালোচনা করছে...</span>
+          <span class="font-medium"><app-bi bn="অধিকার এআই পর্যালোচনা করছে..." en="Odhikar AI is reviewing..."></app-bi></span>
         </div>
         }
 
@@ -405,7 +407,7 @@
           </span>
           <div class="flex items-center gap-2">
             <button type="button" class="font-bold underline text-red-800 hover:text-red-950" (click)="submitAnswer()">
-              পুনরায় চেষ্টা
+              <app-bi bn="পুনরায় চেষ্টা" en="Try again"></app-bi>
             </button>
             <button type="button" class="text-gray-400 hover:text-gray-600 text-sm ml-2"
               (click)="errorMessage.set(null)">
@@ -425,9 +427,9 @@
           (click)="showHistory.set(!showHistory())">
           <span class="flex items-center gap-2">
             <span>📋</span>
-            <span>পূর্ববর্তী উত্তরসমূহ · Previous Responses ({{ answersHistory().length }} টি সংরক্ষিত · Saved)</span>
+            <span>{{ langService.t('পূর্ববর্তী উত্তরসমূহ', 'Previous responses') }} ({{ langService.num(answersHistory().length) }})</span>
           </span>
-          <span>{{ showHistory() ? "▲ বন্ধ করুন · Hide" : "▼ দেখুন · View" }}</span>
+          <span>{{ showHistory() ? '▲ ' + langService.t('বন্ধ করুন', 'Hide') : '▼ ' + langService.t('দেখুন', 'View') }}</span>
         </button>
 
         @if (showHistory()) {
@@ -435,16 +437,15 @@
           @for (item of answersHistory(); track item.step) {
           <div class="bg-[#f8faf9] p-2.5 rounded-lg border border-[#e2ece7] text-xs">
             <div class="font-semibold text-gray-800">
-              <span class="text-[#176b56]">প্রশ্ন {{ item.step }}:</span>
+              <span class="text-[#176b56]">{{ langService.t('প্রশ্ন', 'Question') }} {{ langService.num(item.step) }}:</span>
               {{ item.question }}
             </div>
             <div class="mt-1 text-gray-700 flex items-center gap-1.5">
-              <span class="font-medium text-emerald-800">উত্তর · Ans:</span>
+              <span class="font-medium text-emerald-800"><app-bi short bn="উত্তর" en="Ans"></app-bi></span>
               <span>{{ item.answer }}</span>
               @if (item.isVoice) {
               <span
-                class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">🎙️
-                ভয়েস · Voice</span>
+                class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">🎙️ <app-bi short bn="ভয়েস" en="Voice"></app-bi></span>
               }
             </div>
           </div>
@@ -457,17 +458,17 @@
       <!-- Bottom Rights Card (shown during intake questions) -->
       @if (!isComplete()) {
       <div class="rights-box">
-        <span class="eyebrow">আপনার সংবিধিবদ্ধ আইনি অধিকার · Statutory Legal Rights</span>
-        <p>{{ currentLegalRight() }}</p>
+        <span class="eyebrow"><app-bi bn="আপনার সংবিধিবদ্ধ আইনি অধিকার" en="Statutory Legal Rights" short></app-bi></span>
+        <p>{{ legalRightText() }}</p>
         <button type="button" class="secondary-btn" (click)="speakCurrentRight()" [title]="
               speechService.isSpeakingText(currentLegalRight())
-                ? 'থামান | Stop'
-                : 'অধিকার অডিওতে শুনুন | Listen to rights'
+                ? langService.t('থামান', 'Stop')
+                : langService.t('অধিকার অডিওতে শুনুন', 'Listen to your rights')
             ">
           {{
           speechService.isSpeakingText(currentLegalRight())
-          ? "⏹️ থামান · Stop"
-          : "🔊 অধিকার শুনুন · Listen"
+          ? '⏹️ ' + langService.t('থামান', 'Stop')
+          : '🔊 ' + langService.t('অধিকার শুনুন', 'Listen')
           }}
         </button>
       </div>

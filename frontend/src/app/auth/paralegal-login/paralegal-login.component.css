@@ -706,3 +706,22 @@
   border-color: #005A44;
   box-shadow: 0 2px 6px rgba(0, 90, 68, 0.2);
 }
+
+.btn-submit-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .login-topbar {
+    flex-wrap: wrap;
+    row-gap: 14px;
+    padding: 16px;
+  }
+
+  .login-brand-group {
+    flex: 1 1 100%;
+  }
+}

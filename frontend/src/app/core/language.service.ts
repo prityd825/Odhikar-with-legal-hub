@@ -1,4 +1,5 @@
 import { Injectable, signal, computed } from '@angular/core';
+import { findEnglish } from './known-phrases';
 
 export type Language = 'both' | 'bn' | 'en';
 
@@ -8,7 +9,7 @@ export type Language = 'both' | 'bn' | 'en';
 export class LanguageService {
   private readonly STORAGE_KEY = 'odhikar_portal_lang_mode_v2';
   
-  // Default to 'both' so users immediately see BOTH Bangla and English
+  // English is the default until the visitor picks a language
   readonly currentLang = signal<Language>(this.getInitialLang());
 
   readonly isBoth = computed(() => this.currentLang() === 'both');
@@ -26,14 +27,9 @@ export class LanguageService {
         if (saved === 'both' || saved === 'en' || saved === 'bn') {
           return saved;
         }
-        // If user explicitly selected English previously, keep it, otherwise default to 'both'
-        const legacy = localStorage.getItem('odhikar_portal_lang');
-        if (legacy === 'en') {
-          return 'en';
-        }
       }
     } catch {}
-    return 'both'; // Default to BOTH so users see both English and Bangla side-by-side
+    return 'en';
   }
 
   setLang(lang: Language): void {
@@ -54,22 +50,27 @@ export class LanguageService {
   }
 
   /**
-   * Helper to return text based on current language mode.
-   * - 'en' -> enText
-   * - 'bn' -> bnText
-   * - 'both' -> bnText + delimiter + enText
+   * Single-language text for places that cannot hold two lines (tooltips,
+   * placeholders, options, compact labels). "both" mode shows Bangla.
+   * For visible Bangla / English pairs use <app-bi>.
    */
-  t(bnText: string, enText: string, delimiter = ' · '): string {
-    const mode = this.currentLang();
-    if (mode === 'en') return enText;
-    if (mode === 'bn') return bnText;
-    // 'both' mode
-    if (!bnText) return enText;
-    if (!enText) return bnText;
-    return `${bnText}${delimiter}${enText}`;
+  t(bnText: string, enText: string): string {
+    return this.isEnglish() ? enText || bnText : bnText || enText;
   }
 
-  tSlash(bnText: string, enText: string): string {
-    return this.t(bnText, enText, ' / ');
+  /** English for standard Bangla content in English mode; any other text is returned unchanged. */
+  known(bnText: string): string {
+    return (this.isEnglish() && bnText && findEnglish(bnText)) || bnText;
+  }
+
+  /** Number with Bangla or Latin digits. */
+  num(value: number | string): string {
+    return this.isEnglish()
+      ? String(value)
+      : String(value).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+  }
+
+  date(value: Date): string {
+    return value.toLocaleDateString(this.isEnglish() ? 'en-GB' : 'bn-BD');
   }
 }

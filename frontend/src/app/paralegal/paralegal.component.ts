@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
 import { SpeechService } from '../core/speech.service';
 import { ApplicationTemplateDto } from '../core/intake.models';
+import { INCIDENTS } from '../core/legal';
 import { AuthService } from '../core/auth.service';
 import { LegalUserProfile, DEMO_LEGAL_PROFILES } from '../core/auth.models';
 import { ParalegalLoginComponent } from '../auth/paralegal-login/paralegal-login.component';
@@ -36,12 +37,13 @@ export {
   DEFAULT_QUESTION_BANK
 };
 
+import { BilingualTextComponent } from '../shared/bilingual-text.component';
 import { LanguageService } from '../core/language.service';
 
 @Component({
   selector: 'app-paralegal',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ParalegalLoginComponent],
+  imports: [CommonModule, FormsModule, RouterLink, ParalegalLoginComponent, BilingualTextComponent],
   templateUrl: './paralegal.component.html',
   styleUrls: ['./paralegal.component.css']
 })
@@ -127,11 +129,11 @@ export class ParalegalComponent implements OnInit {
       f.key.toLowerCase().includes('mother') ||
       f.key.toLowerCase().includes('victim')
     );
-    if (found && found.value && !found.value.includes('তথ্য পাওয়া যায়নি') && !found.value.includes('জানা নেই')) {
+    if (found && found.value && !found.value.includes('তথ্য পাওয়া যায়নি') && !found.value.includes('জানা নেই')) {
       return found.value.trim();
     }
     const applicantVal = (c as any).applicant;
-    if (applicantVal && !applicantVal.includes('তথ্য পাওয়া যায়নি') && !applicantVal.includes('জানা নেই')) {
+    if (applicantVal && !applicantVal.includes('তথ্য পাওয়া যায়নি') && !applicantVal.includes('জানা নেই')) {
       return applicantVal.trim();
     }
     return 'আবেদনকারী নাগরিক';
@@ -164,7 +166,7 @@ export class ParalegalComponent implements OnInit {
 
   switchProfile(profileId: string): void {
     this.authService.loginWithProfile(profileId);
-    this.toastMessage = 'প্রোফাইল সফলভাবে পরিবর্তন করা হয়েছে।';
+    this.toastMessage = 'প্রোফাইল সফলভাবে পরিবর্তন করা হয়েছে।';
     setTimeout(() => this.toastMessage = null, 3000);
   }
 
@@ -182,7 +184,7 @@ export class ParalegalComponent implements OnInit {
   markAllChecklistItems(c: ParalegalCase): void {
     const list = this.getLegalChecklist(c);
     list.forEach(i => i.isChecked = true);
-    this.toastMessage = 'আইনি চেকলিস্টের সকল দফা যাচাইকৃত হিসেবে চিহ্নিত করা হয়েছে।';
+    this.toastMessage = 'আইনি চেকলিস্টের সকল দফা যাচাইকৃত হিসেবে চিহ্নিত করা হয়েছে।';
     setTimeout(() => this.toastMessage = null, 3000);
   }
 
@@ -251,6 +253,7 @@ export class ParalegalComponent implements OnInit {
   isLoadingQuestionBank = false;
   qrFilterMode: 'all' | 'answered' = 'all';
 
+  readonly today = new Date();
   todayDateString = new Date().toLocaleDateString('bn-BD');
 
   // Mobile Responsive View State ('queue' vs 'detail')
@@ -445,7 +448,7 @@ export class ParalegalComponent implements OnInit {
           item.completionRate = summary.completionRate;
 
           item.fields = summary.fields.map((f: any) => {
-            const isMissing = f.status === 'Missing' || !f.value || f.value === 'তথ্য পাওয়া যায়নি' || f.value === 'জানা নেই';
+            const isMissing = f.status === 'Missing' || !f.value || f.value === 'তথ্য পাওয়া যায়নি' || f.value === 'জানা নেই';
             let badge: 'high-confidence' | 'inferred' | 'none-raised' | 'verified' | null = null;
             let badgeText = '';
 
@@ -457,13 +460,13 @@ export class ParalegalComponent implements OnInit {
               badgeText = 'অনুমানকৃত / Inferred';
             } else if (isMissing) {
               badge = 'none-raised';
-              badgeText = 'তথ্য পাওয়া যায়নি';
+              badgeText = 'তথ্য পাওয়া যায়নি';
             }
 
             return {
               key: f.key,
               label: f.labelBn,
-              value: isMissing ? 'তথ্য পাওয়া যায়নি' : f.value,
+              value: isMissing ? 'তথ্য পাওয়া যায়নি' : f.value,
               badge: badge,
               badgeText: badgeText,
               isInferred: f.isInferred || f.status === 'Inferred'
@@ -500,11 +503,11 @@ export class ParalegalComponent implements OnInit {
       f.key.toLowerCase().includes('mother') ||
       f.key.toLowerCase().includes('victim')
     );
-    if (found && found.value && !found.value.includes('তথ্য পাওয়া যায়নি') && !found.value.includes('জানা নেই')) {
+    if (found && found.value && !found.value.includes('তথ্য পাওয়া যায়নি') && !found.value.includes('জানা নেই')) {
       return found.value.trim();
     }
     const applicantVal = (this.selectedCase as any).applicant;
-    if (applicantVal && !applicantVal.includes('তথ্য পাওয়া যায়নি') && !applicantVal.includes('জানা নেই')) {
+    if (applicantVal && !applicantVal.includes('তথ্য পাওয়া যায়নি') && !applicantVal.includes('জানা নেই')) {
       return applicantVal.trim();
     }
     return '[আবেদনকারীর নাম]';
@@ -542,9 +545,9 @@ export class ParalegalComponent implements OnInit {
           found &&
           found.value &&
           found.value.trim() !== '' &&
-          found.value !== 'তথ্য পাওয়া যায়নি' &&
+          found.value !== 'তথ্য পাওয়া যায়নি' &&
           found.value !== 'জানা নেই' &&
-          !found.value.includes('তথ্য পাওয়া যায়নি') &&
+          !found.value.includes('তথ্য পাওয়া যায়নি') &&
           !found.value.includes('জানা নেই')
         ) {
           return found.value.trim();
@@ -553,7 +556,7 @@ export class ParalegalComponent implements OnInit {
       return null;
     };
 
-    const getFallback = (placeholderKey: string, defaultFallback = '[তথ্য পাওয়া যায়নি / আবেদনকারী কর্তৃক পূরণীয়]'): string => {
+    const getFallback = (placeholderKey: string, defaultFallback = '[তথ্য পাওয়া যায়নি / আবেদনকারী কর্তৃক পূরণীয়]'): string => {
       const pl = template.supportedPlaceholders?.find(p => p.key === placeholderKey || p.placeholder === placeholderKey);
       if (pl && pl.fallbackBn) {
         return pl.fallbackBn;
@@ -561,11 +564,11 @@ export class ParalegalComponent implements OnInit {
       return defaultFallback;
     };
 
-    const district = item.district && item.district !== 'তথ্য পাওয়া যায়নি' && item.district !== 'জানা নেই' ? item.district : 'ঢাকা';
+    const district = item.district && item.district !== 'তথ্য পাওয়া যায়নি' && item.district !== 'জানা নেই' ? item.district : 'ঢাকা';
 
     const applicantResolved =
       getSummaryFieldValue(['applicant', 'applicantName', 'motherName', 'workerName', 'victim', 'clientName']) ||
-      ((item as any).applicant && (item as any).applicant !== 'তথ্য পাওয়া যায়নি' && (item as any).applicant !== 'জানা নেই' ? (item as any).applicant : null) ||
+      ((item as any).applicant && (item as any).applicant !== 'তথ্য পাওয়া যায়নি' && (item as any).applicant !== 'জানা নেই' ? (item as any).applicant : null) ||
       getFallback('APPLICANT_NAME', '[আবেদনকারী]');
 
     const applicantAddressResolved =
@@ -574,7 +577,7 @@ export class ParalegalComponent implements OnInit {
 
     const respondentResolved =
       getSummaryFieldValue(['respondent', 'respondentName', 'husbandName', 'employerName', 'opposingParty', 'accused']) ||
-      ((item as any).respondent && (item as any).respondent !== 'তথ্য পাওয়া যায়নি' && (item as any).respondent !== 'জানা নেই' ? (item as any).respondent : null) ||
+      ((item as any).respondent && (item as any).respondent !== 'তথ্য পাওয়া যায়নি' && (item as any).respondent !== 'জানা নেই' ? (item as any).respondent : null) ||
       getFallback('RESPONDENT_NAME', '[বিবাদী]');
 
     const respondentAddressResolved =
@@ -670,7 +673,7 @@ export class ParalegalComponent implements OnInit {
         getFallback('PROPERTY_DESCRIPTION'),
       '{{OWNERSHIP_TYPE}}':
         getSummaryFieldValue(['ownershipType', 'titleType']) ||
-        getFallback('OWNERSHIP_TYPE', 'পৈত্রিক / ক্রয়সূত্রে স্বত্বাধিকারী'),
+        getFallback('OWNERSHIP_TYPE', 'পৈত্রিক / ক্রয়সূত্রে স্বত্বাধিকারী'),
       '{{DISPUTE_NATURE}}':
         getSummaryFieldValue(['disputeNature', 'disputeType', 'conflictType']) ||
         getFallback('DISPUTE_NATURE'),
@@ -703,7 +706,7 @@ export class ParalegalComponent implements OnInit {
     };
 
     let body = template.bodyTemplateBn || this.generateDefaultComplaintText(item);
-    let disclaimer = template.disclaimerNoticeBn || 'সতর্কীকরণ ও আইনি বিজ্ঞপ্তি (DRAFT - PENDING REVIEW): এই আবেদনপত্রটি অধিকার (Odhikar) ডিজিটাল সহায়িকা কর্তৃক প্রস্তুতকৃত একটি খসড়া রূপরেখা মাত্র। এতে বর্ণিত অভিযোগ ও তথ্যাদি কোনো আদালত বা তদন্তকারী কর্তৃপক্ষ কর্তৃক চূড়ান্তভাবে যাচাই বা প্রমাণিত নয়। বিজ্ঞ আইনজীবী বা সংশ্লিষ্ট আইনি কর্মকর্তার দ্বারা তথ্যসমূহ যাচাই ও স্বাক্ষর ব্যতীত এটি চূড়ান্ত আইনগত নথি হিসেবে গণ্য হবে না।';
+    let disclaimer = template.disclaimerNoticeBn || 'সতর্কীকরণ ও আইনি বিজ্ঞপ্তি (DRAFT - PENDING REVIEW): এই আবেদনপত্রটি অধিকার (Odhikar) ডিজিটাল সহায়িকা কর্তৃক প্রস্তুতকৃত একটি খসড়া রূপরেখা মাত্র। এতে বর্ণিত অভিযোগ ও তথ্যাদি কোনো আদালত বা তদন্তকারী কর্তৃপক্ষ কর্তৃক চূড়ান্তভাবে যাচাই বা প্রমাণিত নয়। বিজ্ঞ আইনজীবী বা সংশ্লিষ্ট আইনি কর্মকর্তার দ্বারা তথ্যসমূহ যাচাই ও স্বাক্ষর ব্যতীত এটি চূড়ান্ত আইনগত নথি হিসেবে গণ্য হবে না।';
 
     // Apply placeholder substitutions
     for (const token of Object.keys(placeholderValues)) {
@@ -712,7 +715,7 @@ export class ParalegalComponent implements OnInit {
     }
 
     // Replace any remaining unpopulated placeholders
-    body = body.replace(/\{\{[A-Z0-9_]+\}\}/g, '[তথ্য পাওয়া যায়নি / আবেদনকারী কর্তৃক পূরণীয়]');
+    body = body.replace(/\{\{[A-Z0-9_]+\}\}/g, '[তথ্য পাওয়া যায়নি / আবেদনকারী কর্তৃক পূরণীয়]');
 
     this.renderedDisclaimer = disclaimer;
     this.renderedBodyHtml = this.formatBodyToHtml(body);
@@ -766,19 +769,19 @@ export class ParalegalComponent implements OnInit {
       if (this.tempFieldValues[f.key] !== undefined) {
         f.value = this.tempFieldValues[f.key];
         fieldsPayload[f.key] = f.value;
-        const isMissing = !f.value || f.value === 'তথ্য পাওয়া যায়নি' || f.value === 'জানা নেই';
+        const isMissing = !f.value || f.value === 'তথ্য পাওয়া যায়নি' || f.value === 'জানা নেই';
         if (!isMissing) {
           f.badge = 'verified';
           f.badgeText = '✓ যাচাইকৃত / Verified';
           f.isInferred = false;
         } else {
           f.badge = 'none-raised';
-          f.badgeText = 'তথ্য পাওয়া যায়নি';
+          f.badgeText = 'তথ্য পাওয়া যায়নি';
         }
       }
     }
 
-    if (fieldsPayload['district'] && fieldsPayload['district'] !== 'তথ্য পাওয়া যায়নি') {
+    if (fieldsPayload['district'] && fieldsPayload['district'] !== 'তথ্য পাওয়া যায়নি') {
       this.selectedCase.district = fieldsPayload['district'];
     }
     const idx = this.cases.findIndex(c => c.id === this.selectedCase!.id);
@@ -800,7 +803,7 @@ export class ParalegalComponent implements OnInit {
       }).subscribe({
         next: (res) => {
           console.log('Case summary & draft saved to backend MongoDB:', res);
-          this.showToast('✓ সারসংক্ষেপের তথ্য সফলভাবে ব্যাকএন্ড ডাটাবেজে সংরক্ষিত হয়েছে।');
+          this.showToast('✓ সারসংক্ষেপের তথ্য সফলভাবে ব্যাকএন্ড ডাটাবেজে সংরক্ষিত হয়েছে।');
           if (res?.summary?.completionRate !== undefined) {
             this.selectedCase!.completionRate = res.summary.completionRate;
           }
@@ -808,13 +811,13 @@ export class ParalegalComponent implements OnInit {
         error: (err) => {
           console.warn('Backend updateCaseSummary fallback:', err);
           this.api.updateDraft(this.selectedCase!.id, this.selectedCase!.draftComplaintText || '').subscribe({
-            next: () => this.showToast('✓ সারসংক্ষেপ ও খসড়া টেক্সট সংরক্ষিত হয়েছে।'),
-            error: () => this.showToast('✓ সারসংক্ষেপের তথ্য সংরক্ষিত হয়েছে।')
+            next: () => this.showToast('✓ সারসংক্ষেপ ও খসড়া টেক্সট সংরক্ষিত হয়েছে।'),
+            error: () => this.showToast('✓ সারসংক্ষেপের তথ্য সংরক্ষিত হয়েছে।')
           });
         }
       });
     } else {
-      this.showToast('✓ সারসংক্ষেপের তথ্য সংরক্ষিত হয়েছে।');
+      this.showToast('✓ সারসংক্ষেপের তথ্য সংরক্ষিত হয়েছে।');
     }
 
     this.isEditingSummary = false;
@@ -922,15 +925,15 @@ export class ParalegalComponent implements OnInit {
     if (caseId) {
       this.api.updateCaseStatus(caseId, 'APPROVED').subscribe({
         next: () => {
-          this.showToast(`✓ কেস [${this.selectedCase?.reference}] সফলভাবে অনুমোদিত হয়েছে এবং অনুমোদিত ট্যাবে স্থানান্তরিত হয়েছে! এখন PDF ডাউনলোড সক্রিয়।`);
+          this.showToast(`✓ কেস [${this.selectedCase?.reference}] সফলভাবে অনুমোদিত হয়েছে এবং অনুমোদিত ট্যাবে স্থানান্তরিত হয়েছে! এখন PDF ডাউনলোড সক্রিয়।`);
         },
         error: (err) => {
           console.warn('Status update backend notification:', err);
-          this.showToast(`✓ কেস [${this.selectedCase?.reference}] অনুমোদিত হয়েছে।`);
+          this.showToast(`✓ কেস [${this.selectedCase?.reference}] অনুমোদিত হয়েছে।`);
         }
       });
     } else {
-      this.showToast(`✓ কেস [${this.selectedCase.reference}] সফলভাবে অনুমোদিত হয়েছে এবং অনুমোদিত ট্যাবে স্থানান্তরিত হয়েছে!`);
+      this.showToast(`✓ কেস [${this.selectedCase.reference}] সফলভাবে অনুমোদিত হয়েছে এবং অনুমোদিত ট্যাবে স্থানান্তরিত হয়েছে!`);
     }
   }
 
@@ -996,7 +999,7 @@ export class ParalegalComponent implements OnInit {
             URL.revokeObjectURL(blobUrl);
           }, 2000);
 
-          this.showToast(`✓ পিডিএফ ফাইল [${fileName}] সফলভাবে ডাউনলোড হয়েছে!`);
+          this.showToast(`✓ পিডিএফ ফাইল [${fileName}] সফলভাবে ডাউনলোড হয়েছে!`);
         } else {
           this.printDraftDocument();
         }
@@ -1029,7 +1032,7 @@ export class ParalegalComponent implements OnInit {
       setTimeout(() => {
         if (document.body.contains(link)) document.body.removeChild(link);
       }, 1000);
-      this.showToast(`✓ ব্যাকএন্ড অফিসিয়াল পিডিএফ প্রস্তুত করা হচ্ছে...`);
+      this.showToast(`✓ ব্যাকএন্ড অফিসিয়াল পিডিএফ প্রস্তুত করা হচ্ছে...`);
     } else {
       this.downloadPdfDocument();
     }
@@ -1187,7 +1190,7 @@ export class ParalegalComponent implements OnInit {
           return false;
         });
 
-        if (found && found.value && found.value.trim() !== '' && found.value !== 'তথ্য পাওয়া যায়নি' && found.value !== 'জানা নেই' && !found.value.includes('অপ্রতিষ্ঠিত')) {
+        if (found && found.value && found.value.trim() !== '' && found.value !== 'তথ্য পাওয়া যায়নি' && found.value !== 'জানা নেই' && !found.value.includes('অপ্রতিষ্ঠিত')) {
           const val = found.value.trim();
           const isThreatVal = val.includes('মেরে') || val.includes('হুমকি') || val.includes('খুন') || val.includes('আঘাত');
           // If the extracted value is purely a threat statement, only associate with threat/safety questions
@@ -1219,7 +1222,7 @@ export class ParalegalComponent implements OnInit {
         const clientTranscript = (item.rawTranscript || item.narrative || '').trim();
         const isThreatStatement = clientTranscript.includes('মেরে') || clientTranscript.includes('হুমকি') || clientTranscript.includes('খুন') || clientTranscript.includes('আঘাত');
 
-        if (clientTranscript && clientTranscript !== 'তথ্য পাওয়া যায়নি') {
+        if (clientTranscript && clientTranscript !== 'তথ্য পাওয়া যায়নি') {
           if (isThreatQuestion && (isThreatStatement || item.isUrgent || item.isSafetyEscalated)) {
             answer = clientTranscript;
             isVoice = true;
@@ -1230,7 +1233,7 @@ export class ParalegalComponent implements OnInit {
         }
       }
 
-      const isAnswered = !!(answer && answer.trim() !== '' && answer !== 'তথ্য পাওয়া যায়নি' && answer !== 'জানা নেই' && !answer.includes('অপ্রতিষ্ঠিত'));
+      const isAnswered = !!(answer && answer.trim() !== '' && answer !== 'তথ্য পাওয়া যায়নি' && answer !== 'জানা নেই' && !answer.includes('অপ্রতিষ্ঠিত'));
 
       replies.push({
         questionNumber: stepNum++,
@@ -1238,7 +1241,7 @@ export class ParalegalComponent implements OnInit {
         category: q.category,
         requiredFactKey: q.requiredFactKey,
         question: q.questionBangla,
-        reply: isAnswered ? answer! : 'তথ্য এখনও প্রদান করা হয়নি',
+        reply: isAnswered ? answer! : 'তথ্য এখনও প্রদান করা হয়নি',
         isAnswered: isAnswered,
         isVoice: isVoice
       });
@@ -1405,13 +1408,26 @@ export class ParalegalComponent implements OnInit {
     };
   }
 
+  categoryName(c: ParalegalCase): string {
+    const aliases: Record<string, string> = {
+      DOWRY: 'DOWRY_DOMESTIC_VIOLENCE',
+      DOMESTIC_VIOLENCE: 'DOWRY_DOMESTIC_VIOLENCE',
+      UNPAID_WAGES: 'LABOUR_WAGE',
+      LAND_DISPUTE: 'LAND_PROPERTY',
+      WOMEN_CHILDREN: 'WOMEN_CHILD_PROTECTION',
+      UNKNOWN: 'OTHER'
+    };
+    const code = aliases[c.category] || c.category;
+    return this.langService.t(c.categoryDisplay, INCIDENTS.find(i => i.code === code)?.en || '');
+  }
+
   mapCategoryToBn(code: string): string {
     const map: Record<string, string> = {
       'DOWER_MAINTENANCE': 'দেনমোহর / ভরণপোষণ',
       'DOWRY': 'যৌতুক ও পারিবারিক সহিংসতা',
       'DOWRY_DOMESTIC_VIOLENCE': 'যৌতুক / পারিবারিক সহিংসতা',
-      'UNPAID_WAGES': 'বকেয়া মজুরি / শ্রম',
-      'LABOUR_WAGE': 'বকেয়া মজুরি / শ্রম',
+      'UNPAID_WAGES': 'বকেয়া মজুরি / শ্রম',
+      'LABOUR_WAGE': 'বকেয়া মজুরি / শ্রম',
       'LAND_DISPUTE': 'জমি / সম্পত্তি বিরোধ',
       'LAND_PROPERTY': 'জমি / সম্পত্তি বিরোধ',
       'WOMEN_CHILD_PROTECTION': 'নারী ও শিশু সুরক্ষা',
@@ -1443,7 +1459,7 @@ export class ParalegalComponent implements OnInit {
 ঘটনার বিবরণ (ক্লায়েন্টের বক্তব্য):
 ${c.rawTranscript || c.narrative}
 
-${amount && amount !== 'তথ্য পাওয়া যায়নি' ? `দাবিকৃত পাওনা/ক্ষতিপূরণ বাবদ মোট ${amount} অদ্যাবধি অপরিশোধিত রহিয়াছে।\n` : ''}
+${amount && amount !== 'তথ্য পাওয়া যায়নি' ? `দাবিকৃত পাওনা/ক্ষতিপূরণ বাবদ মোট ${amount} অদ্যাবধি অপরিশোধিত রহিয়াছে।\n` : ''}
 অতএব, বিনীত নিবেদন এই যে, বিষয়টি পর্যালোচনা করিয়া প্রয়োজনীয় আইনানুগ ব্যবস্থা গ্রহণ করিতে আপনার সদয় হস্তক্ষেপ কামনা করিতেছি।`;
   }
 }

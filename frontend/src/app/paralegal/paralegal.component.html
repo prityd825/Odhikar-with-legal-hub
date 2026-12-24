@@ -5,7 +5,7 @@
     <!-- Top Navigation Bar -->
     <header class="topbar">
       <div class="flex items-center gap-3.5">
-        <div class="brand-crest mini-crest" routerLink="/" style="cursor: pointer;" title="মূল পাতায় যান">
+        <div class="brand-crest mini-crest" routerLink="/" style="cursor: pointer;" [title]="langService.t('মূল পাতায় যান', 'Go to home page')">
           <svg class="crest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
             <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
@@ -17,11 +17,11 @@
         <div class="topbar-brand">
           <p class="eyebrow flex items-center gap-1.5">
             <span class="brand-pulse-dot"></span>
-            <span>PROJECT ODHIKAR · PARALEGAL DESK</span>
+            <app-bi short bn="প্রকল্প অধিকার" en="Project Odhikar"></app-bi>
           </p>
-          <h1>অধিকার · প্যারালেগাল ও আইনজীবী কেস ডেস্ক <span class="text-sm font-medium text-slate-500 block sm:inline">· Paralegal Case Registry</span></h1>
+          <h1><app-bi bn="প্যারালেগাল ও আইনজীবী কেস ডেস্ক" en="Paralegal Case Registry"></app-bi></h1>
           <p class="topbar-sub">
-            বাংলাদেশ বার কাউন্সিল ও জাতীয় আইনগত সহায়তা (NLASO) সমন্বিত ভার্চুয়াল লিগ্যাল ডেস্ক · Virtual Legal Aid & Advocate Desk
+            <app-bi bn="বাংলাদেশ বার কাউন্সিল ও জাতীয় আইনগত সহায়তা (NLASO) সমন্বিত ভার্চুয়াল লিগ্যাল ডেস্ক" en="Virtual Legal Aid &amp; Advocate Desk" short></app-bi>
           </p>
         </div>
       </div>
@@ -34,19 +34,17 @@
             class="lang-btn"
             [class.active]="langService.currentLang() === 'both'"
             (click)="langService.setLang('both')"
-            title="উভয় ভাষায় দেখুন · View Both Languages"
+            [title]="langService.t('উভয় ভাষায় দেখুন', 'View Both Languages')"
           >
-            <span class="lang-flag">🌐</span>
-            <span>উভয় · Both</span>
+            <span>উভয় / Both</span>
           </button>
           <button
             type="button"
             class="lang-btn"
             [class.active]="langService.currentLang() === 'bn'"
             (click)="langService.setLang('bn')"
-            title="শুধুমাত্র বাংলায় দেখুন"
+            [title]="langService.t('শুধুমাত্র বাংলায় দেখুন', 'View in Bangla only')"
           >
-            <span class="lang-flag">🇧🇩</span>
             <span>বাংলা</span>
           </button>
           <button
@@ -56,7 +54,6 @@
             (click)="langService.setLang('en')"
             title="Switch to English interface"
           >
-            <span class="lang-flag">🇬🇧</span>
             <span>English</span>
           </button>
         </div>
@@ -66,17 +63,17 @@
           type="button"
           (click)="openProfileModal()"
           class="para-profile-btn"
-          title="বিজ্ঞ আইনজীবী / প্যারালেগাল প্রোফাইল ও সনদ বিবরণী দেখুন | Advocate Profile"
+          [title]="langService.t('বিজ্ঞ আইনজীবী / প্যারালেগাল প্রোফাইল ও সনদ বিবরণী দেখুন', 'Advocate Profile')"
         >
           <div class="para-profile-avatar">
-            {{ currentUser.avatarInitials }}
+            {{ langService.known(currentUser.avatarInitials) }}
           </div>
           <div class="para-profile-meta">
             <div class="para-profile-name-row">
               <span class="para-profile-name">{{
                 langService.currentLang() === 'en' ? currentUser.nameEnglish : currentUser.nameBangla
               }}</span>
-              <span class="para-profile-verified-tag">✓ {{ langService.currentLang() === 'en' ? 'Verified' : 'ভেরিফাইড' }}</span>
+              <span class="para-profile-verified-tag">✓ <app-bi bn="ভেরিফাইড" en="Verified" short></app-bi></span>
             </div>
             <div class="para-profile-desig">
               {{ langService.currentLang() === 'en' ? currentUser.designationEnglish : currentUser.designationBangla }}
@@ -85,9 +82,9 @@
           <span class="para-profile-chevron">▼</span>
         </button>
 
-        <a class="btn-back-home" routerLink="/" (click)="goToHome()" title="মূল পাতায় ফিরে যান | Home">
+        <a class="btn-back-home" routerLink="/" (click)="goToHome()" [title]="langService.t('মূল পাতায় ফিরে যান', 'Home')">
           <span>←</span>
-          <span>{{ langService.currentLang() === 'en' ? 'Home' : 'মূল পাতা' }}</span>
+          <span><app-bi bn="মূল পাতা" en="Home" short></app-bi></span>
         </a>
       </div>
     </header>
@@ -111,20 +108,19 @@
       <div class="para-banner-left">
         <span class="para-badge-amber">
           <span>🏛️</span>
-          <span>লিগ্যাল এইড কমান্ড সেন্টার · Legal Aid Command Center</span>
+          <span><app-bi bn="লিগ্যাল এইড কমান্ড সেন্টার" en="Legal Aid Command Center" short></app-bi></span>
         </span>
         <h2 class="para-banner-title">
-          প্যারালিগ্যাল ও প্যানেল আইনজীবী কেস ডেস্ক · Advocate & Paralegal Desk
+          <app-bi bn="প্যারালিগ্যাল ও প্যানেল আইনজীবী কেস ডেস্ক" en="Advocate &amp; Paralegal Desk"></app-bi>
         </h2>
         <p class="para-banner-desc">
-          প্রান্তিক নাগরিক ও আইনি সহায়তা প্রার্থীদের নথি পর্যালোচনা, প্রাথমিক ফ্যাক্ট-ফাইন্ডিং ও ড্রাফট অনুমোদন করুন।
-          <span class="block mt-0.5 text-xs text-slate-500 font-normal">Review citizen legal intake petitions, audit statutory jurisdiction, and approve court-ready filings.</span>
+          <app-bi bn="প্রান্তিক নাগরিক ও আইনি সহায়তা প্রার্থীদের নথি পর্যালোচনা, প্রাথমিক ফ্যাক্ট-ফাইন্ডিং ও ড্রাফট অনুমোদন করুন।" en="Review citizen legal intake petitions, audit statutory jurisdiction, and approve court-ready filings."></app-bi>
         </p>
       </div>
       <div class="para-banner-right">
-        <span class="para-date-tag">📅 তারিখ / Date: {{ todayDateString }}</span>
+        <span class="para-date-tag">📅 {{ langService.date(today) }}</span>
         <span class="para-lawyer-chip"
-          >দায়িত্বরত / Officer: {{ currentUser.nameBangla }}</span
+          >{{ langService.t('দায়িত্বরত', 'Officer') }}: {{ langService.t(currentUser.nameBangla, currentUser.nameEnglish) }}</span
         >
       </div>
     </section>
@@ -137,16 +133,16 @@
           class="para-kpi-card kpi-urgent"
           [class.active-card]="activeTab === 'urgent'"
           (click)="setTab('urgent')"
-          title="জরুরি কেসগুলো ফিল্টার করুন | Filter Urgent Cases"
+          [title]="langService.t('জরুরি কেসগুলো ফিল্টার করুন', 'Filter Urgent Cases')"
         >
           <div class="para-kpi-top">
-            <span class="para-kpi-badge badge-urgent">🚨 জরুরি · Urgent</span>
+            <span class="para-kpi-badge badge-urgent">🚨 <app-bi bn="জরুরি" en="Urgent" short></app-bi></span>
             <span class="para-kpi-icon">⚡</span>
           </div>
-          <div class="para-kpi-num">{{ urgentCount }}</div>
-          <div class="para-kpi-label">জরুরি কেস (Urgent Cases)</div>
+          <div class="para-kpi-num">{{ langService.num(urgentCount) }}</div>
+          <div class="para-kpi-label"><app-bi bn="জরুরি কেস" en="Urgent Cases"></app-bi></div>
           <div class="para-kpi-sub">
-            তাৎক্ষণিক নিরাপত্তা ঝুঁকি ও অগ্রাধিকার সহায়তা · High Priority Triage
+            <app-bi bn="তাৎক্ষণিক নিরাপত্তা ঝুঁকি ও অগ্রাধিকার সহায়তা" en="High Priority Triage" short></app-bi>
           </div>
         </div>
 
@@ -155,16 +151,16 @@
           class="para-kpi-card kpi-new"
           [class.active-card]="activeTab === 'new'"
           (click)="setTab('new')"
-          title="নতুন কেসগুলো ফিল্টার করুন | Filter New Cases"
+          [title]="langService.t('নতুন কেসগুলো ফিল্টার করুন', 'Filter New Cases')"
         >
           <div class="para-kpi-top">
-            <span class="para-kpi-badge badge-new">📋 নতুন · New</span>
+            <span class="para-kpi-badge badge-new">📋 <app-bi bn="নতুন" en="New" short></app-bi></span>
             <span class="para-kpi-icon">✨</span>
           </div>
-          <div class="para-kpi-num">{{ newCount }}</div>
-          <div class="para-kpi-label">নতুন কেস (New Intakes)</div>
+          <div class="para-kpi-num">{{ langService.num(newCount) }}</div>
+          <div class="para-kpi-label"><app-bi bn="নতুন কেস" en="New Intakes"></app-bi></div>
           <div class="para-kpi-sub">
-            প্যারালিগ্যাল প্রাথমিক নিরীক্ষার অপেক্ষায় · Awaiting Initial Review
+            <app-bi bn="প্যারালিগ্যাল প্রাথমিক নিরীক্ষার অপেক্ষায়" en="Awaiting Initial Review" short></app-bi>
           </div>
         </div>
 
@@ -173,16 +169,16 @@
           class="para-kpi-card kpi-approved"
           [class.active-card]="activeTab === 'approved'"
           (click)="setTab('approved')"
-          title="অনুমোদিত কেসগুলো ফিল্টার করুন | Filter Approved Cases"
+          [title]="langService.t('অনুমোদিত কেসগুলো ফিল্টার করুন', 'Filter Approved Cases')"
         >
           <div class="para-kpi-top">
-            <span class="para-kpi-badge badge-approved">✓ অনুমোদিত · Approved</span>
+            <span class="para-kpi-badge badge-approved">✓ <app-bi bn="অনুমোদিত" en="Approved" short></app-bi></span>
             <span class="para-kpi-icon">⚖️</span>
           </div>
-          <div class="para-kpi-num">{{ approvedCount }}</div>
-          <div class="para-kpi-label">অনুমোদিত কেস (Approved Cases)</div>
+          <div class="para-kpi-num">{{ langService.num(approvedCount) }}</div>
+          <div class="para-kpi-label"><app-bi bn="অনুমোদিত কেস" en="Approved Cases"></app-bi></div>
           <div class="para-kpi-sub">
-            যাচাইকৃত ও অফিসিয়াল PDF ডাউনলোড প্রস্তুত · Verified & Ready for Court
+            <app-bi bn="যাচাইকৃত ও অফিসিয়াল PDF ডাউনলোড প্রস্তুত" en="Verified &amp; Ready for Court" short></app-bi>
           </div>
         </div>
 
@@ -191,15 +187,15 @@
           class="para-kpi-card kpi-reslot"
           [class.active-card]="activeTab === 'reassign_slot'"
           (click)="setTab('reassign_slot')"
-          title="স্লট পুনর্নির্ধারণ কেসগুলো ফিল্টার করুন | Filter Reslot Cases"
+          [title]="langService.t('স্লট পুনর্নির্ধারণ কেসগুলো ফিল্টার করুন', 'Filter Reslot Cases')"
         >
           <div class="para-kpi-top">
-            <span class="para-kpi-badge badge-reslot">📅 পুনঃনির্ধারণ · Reslot</span>
+            <span class="para-kpi-badge badge-reslot">📅 <app-bi bn="পুনঃনির্ধারণ" en="Reslot" short></app-bi></span>
             <span class="para-kpi-icon">🕒</span>
           </div>
-          <div class="para-kpi-num">{{ reslotCount }}</div>
-          <div class="para-kpi-label">স্লট পুনর্নির্ধারণ (Reslot Cases)</div>
-          <div class="para-kpi-sub">ক্লিনিক অ্যাপয়েন্টমেন্ট সময়সূচী বরাদ্দ · Schedule Legal Clinic</div>
+          <div class="para-kpi-num">{{ langService.num(reslotCount) }}</div>
+          <div class="para-kpi-label"><app-bi bn="স্লট পুনর্নির্ধারণ" en="Reslot Cases"></app-bi></div>
+          <div class="para-kpi-sub"><app-bi bn="ক্লিনিক অ্যাপয়েন্টমেন্ট সময়সূচী বরাদ্দ" en="Schedule Legal Clinic" short></app-bi></div>
         </div>
       </section>
 
@@ -212,8 +208,8 @@
             [class.active]="activeTab === 'all'"
             (click)="setTab('all')"
           >
-            <span>📁 সব কেস · All</span>
-            <span class="para-main-tab-badge">{{ cases.length }}</span>
+            <span>📁 <app-bi bn="সব কেস" en="All" short></app-bi></span>
+            <span class="para-main-tab-badge">{{ langService.num(cases.length) }}</span>
           </button>
 
           <button
@@ -222,8 +218,8 @@
             [class.active]="activeTab === 'new'"
             (click)="setTab('new')"
           >
-            <span>📋 নতুন কেস · New</span>
-            <span class="para-main-tab-badge">{{ newCount }}</span>
+            <span>📋 <app-bi bn="নতুন কেস" en="New" short></app-bi></span>
+            <span class="para-main-tab-badge">{{ langService.num(newCount) }}</span>
           </button>
 
           <button
@@ -232,10 +228,8 @@
             [class.active]="activeTab === 'urgent'"
             (click)="setTab('urgent')"
           >
-            <span>🚨 জরুরি কেস · Urgent</span>
-            <span class="para-main-tab-badge badge-urgent-count">{{
-              urgentCount
-            }}</span>
+            <span>🚨 <app-bi bn="জরুরি কেস" en="Urgent" short></app-bi></span>
+            <span class="para-main-tab-badge badge-urgent-count">{{ langService.num(urgentCount) }}</span>
           </button>
 
           <button
@@ -244,10 +238,8 @@
             [class.active]="activeTab === 'approved'"
             (click)="setTab('approved')"
           >
-            <span>✓ অনুমোদিত · Approved</span>
-            <span class="para-main-tab-badge badge-approved-count">{{
-              approvedCount
-            }}</span>
+            <span>✓ <app-bi bn="অনুমোদিত" en="Approved" short></app-bi></span>
+            <span class="para-main-tab-badge badge-approved-count">{{ langService.num(approvedCount) }}</span>
           </button>
 
           <button
@@ -256,10 +248,8 @@
             [class.active]="activeTab === 'reassign_slot'"
             (click)="setTab('reassign_slot')"
           >
-            <span>📅 স্লট পুনর্নির্ধারণ · Reslot</span>
-            <span class="para-main-tab-badge badge-reslot-count">{{
-              reslotCount
-            }}</span>
+            <span>📅 <app-bi bn="স্লট পুনর্নির্ধারণ" en="Reslot" short></app-bi></span>
+            <span class="para-main-tab-badge badge-reslot-count">{{ langService.num(reslotCount) }}</span>
           </button>
         </div>
       </nav>
@@ -271,12 +261,11 @@
           <div class="para-toolbar-top">
             <div class="para-toolbar-title-box">
               <h3 class="para-toolbar-title">
-                <span>মামলা ও আবেদন রেজিস্ট্রি তালিকা · Case Registry</span>
-                <span class="para-count-pill">{{ displayedCases.length }} টি প্রদর্শিত · Shown</span>
+                <span><app-bi bn="মামলা ও আবেদন রেজিস্ট্রি তালিকা" en="Case Registry"></app-bi></span>
+                <span class="para-count-pill">{{ langService.num(displayedCases.length) }} {{ langService.t('টি কেস', 'cases') }}</span>
               </h3>
               <p class="para-toolbar-sub">
-                নাগরিকদের আইনি সহায়তা আবেদন পর্যালোচনা করতে ‘দেখুন’ বা ‘সম্পাদনা’ বাটনে ক্লিক করে বিস্তারিত ওয়ার্কস্পেসে প্রবেশ করুন।
-                <span class="block mt-0.5 text-xs text-slate-500 font-normal">Click 'View' or 'Edit' to open the individual case dossier, statutory checklist, and court petition draft.</span>
+                <app-bi bn="নাগরিকদের আইনি সহায়তা আবেদন পর্যালোচনা করতে ‘দেখুন’ বা ‘সম্পাদনা’ বাটনে ক্লিক করে বিস্তারিত ওয়ার্কস্পেসে প্রবেশ করুন।" en="Click 'View' or 'Edit' to open the individual case dossier, statutory checklist, and court petition draft."></app-bi>
               </p>
             </div>
 
@@ -286,7 +275,7 @@
                 type="text"
                 class="para-search-input"
                 [(ngModel)]="searchQuery"
-                placeholder="কেস আইডি, নাগরিক, জেলা বা বিষয় দিয়ে খুঁজুন / Search ID, name, district..."
+                [placeholder]="langService.t('কেস আইডি, নাগরিক, জেলা বা বিষয় দিয়ে খুঁজুন', 'Search ID, name, district...')"
               />
               @if (searchQuery) {
                 <button type="button" class="para-search-clear" (click)="searchQuery = ''">✕</button>
@@ -297,27 +286,27 @@
           <div class="para-toolbar-filters">
             <!-- Category Filter Dropdown -->
             <div class="para-filter-select-wrapper">
-              <label class="para-filter-label">আইনি বিষয় · Category:</label>
+              <label class="para-filter-label"><app-bi bn="আইনি বিষয়" en="Category"></app-bi></label>
               <select class="para-category-select" [(ngModel)]="categoryFilter">
-                <option value="ALL">সকল আইনি বিষয় · All Legal Areas</option>
-                <option value="DOWER_MAINTENANCE">⚖️ দেনমোহর ও খোরপোশ · Dower & Maintenance</option>
-                <option value="DOWRY_DOMESTIC_VIOLENCE">🛡️ যৌতুক ও সহিংসতা · Dowry & Domestic Violence</option>
-                <option value="LABOUR_WAGE">💼 বকেয়া মজুরি ও শ্রম বিরোধ · Labour & Wage</option>
-                <option value="LAND_PROPERTY">🏡 জমি ও সম্পত্তি বিরোধ · Land & Property</option>
-                <option value="WOMEN_CHILD_PROTECTION">👩‍👧 নারী ও শিশু সুরক্ষা · Child Custody & Protection</option>
-                <option value="OTHER">📜 অন্যান্য আইনি সমস্যা · Other Statutory Matters</option>
+                <option value="ALL">{{ langService.t('সকল আইনি বিষয়', 'All Legal Areas') }}</option>
+                <option value="DOWER_MAINTENANCE">{{ langService.t('দেনমোহর ও খোরপোশ', 'Dower & Maintenance') }}</option>
+                <option value="DOWRY_DOMESTIC_VIOLENCE">{{ langService.t('যৌতুক ও সহিংসতা', 'Dowry & Domestic Violence') }}</option>
+                <option value="LABOUR_WAGE">{{ langService.t('বকেয়া মজুরি ও শ্রম বিরোধ', 'Labour & Wage') }}</option>
+                <option value="LAND_PROPERTY">{{ langService.t('জমি ও সম্পত্তি বিরোধ', 'Land & Property') }}</option>
+                <option value="WOMEN_CHILD_PROTECTION">{{ langService.t('নারী ও শিশু সুরক্ষা', 'Child Custody & Protection') }}</option>
+                <option value="OTHER">{{ langService.t('অন্যান্য আইনি সমস্যা', 'Other Statutory Matters') }}</option>
               </select>
             </div>
 
             <!-- Tab Filter Indicator -->
             <div class="para-active-tab-indicator">
-              <span>সক্রিয় ক্যাটাগরি · Active:</span>
+              <span><app-bi bn="সক্রিয় ক্যাটাগরি" en="Active" short></app-bi></span>
               <span class="active-tab-chip">
-                @if (activeTab === 'urgent') { 🚨 জরুরি কেসসমূহ · Urgent Cases }
-                @else if (activeTab === 'new') { 📋 নতুন কেসসমূহ · New Intakes }
-                @else if (activeTab === 'approved') { ✓ অনুমোদিত কেসসমূহ · Approved Petitions }
-                @else if (activeTab === 'reassign_slot') { 📅 স্লট বরাদ্দ কেসসমূহ · Clinic Scheduled }
-                @else { 📁 সকল সক্রিয় কেস · All Active Dossiers }
+                @if (activeTab === 'urgent') { <app-bi short bn="জরুরি কেসসমূহ" en="Urgent cases"></app-bi> }
+                @else if (activeTab === 'new') { <app-bi short bn="নতুন কেসসমূহ" en="New intakes"></app-bi> }
+                @else if (activeTab === 'approved') { <app-bi short bn="অনুমোদিত কেসসমূহ" en="Approved petitions"></app-bi> }
+                @else if (activeTab === 'reassign_slot') { <app-bi short bn="স্লট বরাদ্দ কেসসমূহ" en="Clinic scheduled"></app-bi> }
+                @else { <app-bi short bn="সকল সক্রিয় কেস" en="All active cases"></app-bi> }
               </span>
             </div>
           </div>
@@ -329,13 +318,13 @@
             <table class="para-custom-table">
               <thead>
                 <tr>
-                  <th style="width: 145px;">কেস আইডি · Case ID</th>
-                  <th>নাগরিক ও ঘটনা · Citizen & Facts</th>
-                  <th style="width: 135px;">অগ্রাধিকার · Priority</th>
-                  <th style="width: 145px;">স্ট্যাটাস · Status</th>
-                  <th style="width: 165px;">অডিট প্রস্তুতি · Audit</th>
-                  <th style="width: 145px;">জেলা / স্লট · Forum/Slot</th>
-                  <th style="width: 200px; text-align: center;">অ্যাকশন · Actions</th>
+                  <th style="width: 145px;"><app-bi bn="কেস আইডি" en="Case ID"></app-bi></th>
+                  <th><app-bi bn="নাগরিক ও ঘটনা" en="Citizen &amp; Facts"></app-bi></th>
+                  <th style="width: 135px;"><app-bi bn="অগ্রাধিকার" en="Priority"></app-bi></th>
+                  <th style="width: 145px;"><app-bi bn="স্ট্যাটাস" en="Status"></app-bi></th>
+                  <th style="width: 165px;"><app-bi bn="অডিট প্রস্তুতি" en="Audit"></app-bi></th>
+                  <th style="width: 145px;"><app-bi bn="জেলা / স্লট" en="Forum/Slot"></app-bi></th>
+                  <th style="width: 200px; text-align: center;"><app-bi bn="অ্যাকশন" en="Actions"></app-bi></th>
                 </tr>
               </thead>
               <tbody>
@@ -346,19 +335,19 @@
                       <div class="case-id-badge" [class.urgent-id]="c.isUrgent">
                         {{ c.reference }}
                       </div>
-                      <span class="case-date-sub">📅 {{ todayDateString }}</span>
+                      <span class="case-date-sub">📅 {{ langService.date(today) }}</span>
                     </td>
 
                     <!-- 2. Citizen & Category -->
                     <td>
                       <div class="citizen-category-cell">
                         <div class="citizen-name-row">
-                          <span class="citizen-avatar">{{ getApplicantName(c).slice(0, 1) }}</span>
-                          <strong class="citizen-name">{{ getApplicantName(c) }}</strong>
+                          <span class="citizen-avatar">{{ langService.known(getApplicantName(c)).slice(0, 1) }}</span>
+                          <strong class="citizen-name">{{ langService.known(getApplicantName(c)) }}</strong>
                         </div>
                         <div class="category-pill-row">
                           <span class="category-icon">{{ getCategoryIcon(c.category) }}</span>
-                          <span class="category-name-badge">{{ c.categoryDisplay }}</span>
+                          <span class="category-name-badge">{{ categoryName(c) }}</span>
                         </div>
                         @if (c.narrative) {
                           <p class="case-narrative-snippet">
@@ -371,13 +360,13 @@
                     <!-- 3. Priority -->
                     <td>
                       @if (c.isUrgent) {
-                        <span class="priority-badge-urgent" title="উচ্চ অগ্রাধিকার নিরাপত্তা ফ্ল্যাগ">
+                        <span class="priority-badge-urgent" [title]="langService.t('উচ্চ অগ্রাধিকার নিরাপত্তা ফ্ল্যাগ', 'High-priority safety flag')">
                           <span class="pulse-urgent-dot"></span>
-                          <span>⚡ জরুরি · Urgent</span>
+                          <span>⚡ <app-bi bn="জরুরি" en="Urgent" short></app-bi></span>
                         </span>
                       } @else {
                         <span class="priority-badge-normal">
-                          <span>সাধারণ · Standard</span>
+                          <span><app-bi bn="সাধারণ" en="Standard" short></app-bi></span>
                         </span>
                       }
                     </td>
@@ -386,19 +375,19 @@
                     <td>
                       @if (isCaseApprovedCategory(c)) {
                         <span class="status-badge-approved">
-                          <span>✓ অনুমোদিত · Approved</span>
+                          <span>✓ <app-bi bn="অনুমোদিত" en="Approved" short></app-bi></span>
                         </span>
                       } @else if (isCaseReslotCategory(c)) {
                         <span class="status-badge-reslot">
-                          <span>📅 নির্ধারিত · Scheduled</span>
+                          <span>📅 <app-bi bn="নির্ধারিত" en="Scheduled" short></app-bi></span>
                         </span>
                       } @else if (c.isUrgent) {
                         <span class="status-badge-urgent">
-                          <span>🚨 জরুরি · Urgent</span>
+                          <span>🚨 <app-bi bn="জরুরি" en="Urgent" short></app-bi></span>
                         </span>
                       } @else {
                         <span class="status-badge-new">
-                          <span>📋 নতুন · New</span>
+                          <span>📋 <app-bi bn="নতুন" en="New" short></app-bi></span>
                         </span>
                       }
                     </td>
@@ -410,8 +399,8 @@
                           <div class="progress-fill-mini" [style.width.%]="getChecklistScore(c)"></div>
                         </div>
                         <div class="progress-text-mini">
-                          <strong>{{ formatBengaliNumber(getChecklistScore(c)) }}%</strong>
-                          <span>({{ formatBengaliNumber(getChecklistCompletedCount(c)) }}/{{ formatBengaliNumber(getLegalChecklist(c).length) }})</span>
+                          <strong>{{ langService.num(getChecklistScore(c)) }}%</strong>
+                          <span>({{ langService.num(getChecklistCompletedCount(c)) }}/{{ langService.num(getLegalChecklist(c).length) }})</span>
                         </div>
                       </div>
                     </td>
@@ -419,7 +408,7 @@
                     <!-- 6. District / Slot -->
                     <td>
                       <div class="district-cell">
-                        <span class="district-badge">📍 {{ c.district || 'ঢাকা' }}</span>
+                        <span class="district-badge">📍 {{ langService.known(c.district || 'ঢাকা') }}</span>
                         @if (c.scheduledSlot) {
                           <span class="slot-badge">🕒 {{ c.scheduledSlot.time }}</span>
                         }
@@ -433,18 +422,18 @@
                           type="button"
                           class="btn-table-action btn-table-view"
                           (click)="viewCase(c)"
-                          title="কেসের বিস্তারিত বিবরণ ও অডিট দেখুন | View Details"
+                          [title]="langService.t('কেসের বিস্তারিত বিবরণ ও অডিট দেখুন', 'View Details')"
                         >
-                          <span>👁️ দেখুন · View</span>
+                          <span>👁️ <app-bi bn="দেখুন" en="View" short></app-bi></span>
                         </button>
 
                         <button
                           type="button"
                           class="btn-table-action btn-table-edit"
                           (click)="editCase(c)"
-                          title="কেসের তথ্য সম্পাদনা মোডে খুলুন | Edit Case"
+                          [title]="langService.t('কেসের তথ্য সম্পাদনা মোডে খুলুন', 'Edit Case')"
                         >
-                          <span>✏️ সম্পাদনা · Edit</span>
+                          <span>✏️ <app-bi bn="সম্পাদনা" en="Edit" short></app-bi></span>
                         </button>
                       </div>
                     </td>
@@ -456,15 +445,15 @@
                     <td colspan="7">
                       <div class="table-empty-state">
                         <span class="empty-icon">📭</span>
-                        <h4>কোনো কেস পাওয়া যায়নি · No Cases Found</h4>
-                        <p>আপনার অনুসন্ধান বা ফিল্টারের সাথে মিলে এমন কোনো কেস এই মুহূর্তে নেই।</p>
+                        <h4><app-bi bn="কোনো কেস পাওয়া যায়নি" en="No Cases Found"></app-bi></h4>
+                        <p><app-bi bn="আপনার অনুসন্ধান বা ফিল্টারের সাথে মিলে এমন কোনো কেস এই মুহূর্তে নেই।" en="No case matches your current search or filters."></app-bi></p>
                         @if (searchQuery || categoryFilter !== 'ALL' || activeTab !== 'all') {
                           <button
                             type="button"
                             class="btn-reset-filter"
                             (click)="searchQuery = ''; categoryFilter = 'ALL'; setTab('all')"
                           >
-                            ফিল্টার রিসেট করুন · Reset Filters
+                            <app-bi bn="ফিল্টার রিসেট করুন" en="Reset Filters" short></app-bi>
                           </button>
                         }
                       </div>
@@ -478,10 +467,10 @@
           <!-- Table Footer -->
           <div class="para-table-footer">
             <span class="footer-count-text">
-              মোট <strong>{{ formatBengaliNumber(displayedCases.length) }}</strong> টি কেস তালিকাভুক্ত রয়েছে · Total Cases Listed
+              {{ langService.t('মোট কেস', 'Total cases') }}: <strong>{{ langService.num(displayedCases.length) }}</strong>
             </span>
             <span class="footer-legal-notice">
-              ⚖️ জাতীয় আইনগত সহায়তা প্রদান সংস্থা (NLASO) ও বাংলাদেশ বার কাউন্সিল সমর্থিত · Legal Aid & Bar Council Verified
+              ⚖️ <app-bi bn="জাতীয় আইনগত সহায়তা প্রদান সংস্থা (NLASO) ও বাংলাদেশ বার কাউন্সিল সমর্থিত" en="Legal Aid &amp; Bar Council Verified" short></app-bi>
             </span>
           </div>
         </div>
@@ -498,36 +487,36 @@
               type="button"
               class="btn-back-to-table"
               (click)="backToTable()"
-              title="মামলা ও আবেদন রেজিস্ট্রি তালিকায় ফিরে যান | Back to Registry"
+              [title]="langService.t('মামলা ও আবেদন রেজিস্ট্রি তালিকায় ফিরে যান', 'Back to Registry')"
             >
               <span>←</span>
-              <span>কেস তালিকায় ফিরে যান · Back to Cases</span>
+              <span><app-bi bn="কেস তালিকায় ফিরে যান" en="Back to Cases" short></app-bi></span>
             </button>
 
             <div class="case-workspace-title-row">
               <span class="case-ref-chip-large">{{ selectedCase.reference }}</span>
-              <span class="case-applicant-title">{{ getApplicantName(selectedCase) }}</span>
+              <span class="case-applicant-title">{{ langService.known(getApplicantName(selectedCase)) }}</span>
 
               <span class="case-category-badge-lg">
                 <span>{{ getCategoryIcon(selectedCase.category) }}</span>
-                <span>{{ selectedCase.categoryDisplay }}</span>
+                <span>{{ categoryName(selectedCase) }}</span>
               </span>
 
               @if (selectedCase.isUrgent) {
                 <span class="priority-badge-urgent">
                   <span class="pulse-urgent-dot"></span>
-                  <span>জরুরি কেস · Urgent</span>
+                  <span><app-bi bn="জরুরি কেস" en="Urgent" short></app-bi></span>
                 </span>
               }
             </div>
 
             <div class="case-workspace-meta-row">
-              <span class="meta-item">📍 জেলা / District: <strong>{{ selectedCase.district || 'ঢাকা' }}</strong></span>
+              <span class="meta-item">📍 <app-bi short bn="জেলা:" en="District:"></app-bi> <strong>{{ langService.known(selectedCase.district || 'ঢাকা') }}</strong></span>
               <span class="meta-sep">•</span>
-              <span class="meta-item">📅 নথিভুক্তির তারিখ / Date: <strong>{{ todayDateString }}</strong></span>
+              <span class="meta-item">📅 <app-bi short bn="নথিভুক্তির তারিখ:" en="Date:"></app-bi> <strong>{{ langService.date(today) }}</strong></span>
               @if (selectedCase.scheduledSlot) {
                 <span class="meta-sep">•</span>
-                <span class="meta-item text-indigo-700">🕒 নির্ধারিত অ্যাপয়েন্টমেন্ট / Slot: <strong>{{ formatBengaliDate(selectedCase.scheduledSlot.date) }} ({{ selectedCase.scheduledSlot.time }})</strong></span>
+                <span class="meta-item text-indigo-700">🕒 <app-bi short bn="নির্ধারিত অ্যাপয়েন্টমেন্ট:" en="Slot:"></app-bi> <strong>{{ formatBengaliDate(selectedCase.scheduledSlot.date) }} ({{ selectedCase.scheduledSlot.time }})</strong></span>
               }
             </div>
           </div>
@@ -540,26 +529,26 @@
                 type="button"
                 class="btn-ws-edit"
                 (click)="toggleEditSummary()"
-                title="কেসের তথ্য সম্পাদনা মোড চালু করুন | Edit Case Facts"
+                [title]="langService.t('কেসের তথ্য সম্পাদনা মোড চালু করুন', 'Edit Case Facts')"
               >
-                <span>✏️ তথ্য সম্পাদনা · Edit</span>
+                <span>✏️ <app-bi bn="তথ্য সম্পাদনা" en="Edit" short></app-bi></span>
               </button>
             } @else {
               <div class="edit-mode-active-group">
-                <span class="edit-mode-active-pill">✏️ সম্পাদনা মোড · Editing</span>
+                <span class="edit-mode-active-pill">✏️ <app-bi bn="সম্পাদনা মোড" en="Editing" short></app-bi></span>
                 <button
                   type="button"
                   class="btn-ws-cancel"
                   (click)="cancelEdit()"
                 >
-                  ✕ বাতিল · Cancel
+                  ✕ <app-bi bn="বাতিল" en="Cancel" short></app-bi>
                 </button>
                 <button
                   type="button"
                   class="btn-ws-save"
                   (click)="saveSummaryEdits()"
                 >
-                  ✓ সংরক্ষণ করুন · Save
+                  ✓ <app-bi bn="সংরক্ষণ করুন" en="Save" short></app-bi>
                 </button>
               </div>
             }
@@ -569,9 +558,9 @@
                 type="button"
                 class="btn-ws-approve"
                 (click)="approveCase()"
-                title="কেসটি চূড়ান্ত অনুমোদন করুন | Approve Case"
+                [title]="langService.t('কেসটি চূড়ান্ত অনুমোদন করুন', 'Approve Case')"
               >
-                <span>✓ অনুমোদন করুন · Approve</span>
+                <span>✓ <app-bi bn="অনুমোদন করুন" en="Approve" short></app-bi></span>
               </button>
             } @else {
               <button
@@ -579,7 +568,7 @@
                 class="btn-ws-approved-tag"
                 disabled
               >
-                <span>✓ অনুমোদিত · Approved</span>
+                <span>✓ <app-bi bn="অনুমোদিত" en="Approved" short></app-bi></span>
               </button>
             }
 
@@ -587,9 +576,9 @@
               type="button"
               class="btn-ws-reslot"
               (click)="openReslotModal()"
-              title="সময়সূচী পুনঃনির্ধারণ করুন | Reslot Appointment"
+              [title]="langService.t('সময়সূচী পুনঃনির্ধারণ করুন', 'Reslot Appointment')"
             >
-              <span>📅 স্লট পুনর্নির্ধারণ · Reslot</span>
+              <span>📅 <app-bi bn="স্লট পুনর্নির্ধারণ" en="Reslot" short></app-bi></span>
             </button>
 
             @if (isCaseApproved()) {
@@ -599,7 +588,7 @@
                 (click)="downloadOfficialBackendPdf()"
                 [disabled]="isDownloadingPdf"
               >
-                <span>{{ isDownloadingPdf ? '⏳ PDF তৈরি হচ্ছে...' : '📥 অফিসিয়াল PDF · Download PDF' }}</span>
+                <span>{{ isDownloadingPdf ? langService.t('PDF তৈরি হচ্ছে...', 'Preparing PDF...') : langService.t('অফিসিয়াল PDF ডাউনলোড', 'Download PDF') }}</span>
               </button>
             }
           </div>
@@ -613,7 +602,7 @@
             class="detail-tab-btn"
             [class.active]="activeDetailTab === 'summary'"
           >
-            <span>📋 কেস সারসংক্ষেপ, তথ্য ও ড্রাফট · Case Facts & Draft</span>
+            <span>📋 <app-bi bn="কেস সারসংক্ষেপ, তথ্য ও ড্রাফট" en="Case Facts &amp; Draft"></app-bi></span>
           </button>
 
           <button
@@ -622,18 +611,18 @@
             class="detail-tab-btn"
             [class.active]="activeDetailTab === 'checklist'"
           >
-            <span>⚖️ আইনি যাচাই ও অডিট চেকলিস্ট · Statutory Audit</span>
+            <span>⚖️ <app-bi bn="আইনি যাচাই ও অডিট চেকলিস্ট" en="Statutory Audit"></app-bi></span>
             <span
               class="score-pill-header"
               [class.high-score]="getChecklistScore(selectedCase) >= 80"
               [class.low-score]="getChecklistScore(selectedCase) < 80"
             >
               {{
-                formatBengaliNumber(getChecklistCompletedCount(selectedCase))
+                langService.num(getChecklistCompletedCount(selectedCase))
               }}/{{
-                formatBengaliNumber(getLegalChecklist(selectedCase).length)
+                langService.num(getLegalChecklist(selectedCase).length)
               }}
-              ({{ formatBengaliNumber(getChecklistScore(selectedCase)) }}%)
+              ({{ langService.num(getChecklistScore(selectedCase)) }}%)
             </span>
           </button>
         </div>
@@ -645,15 +634,14 @@
                 <div class="audit-hero-top">
                   <div>
                     <span class="audit-badge-gov">
-                      বাংলাদেশ জুডিশিয়াল প্র্যাকটিস স্ট্যান্ডার্ড · Judicial Practice Standard
+                      <app-bi bn="বাংলাদেশ জুডিশিয়াল প্র্যাকটিস স্ট্যান্ডার্ড" en="Judicial Practice Standard" short></app-bi>
                     </span>
                     <h4 class="audit-hero-title">
-                      <span>আইনি গ্রহণযোগ্যতা ও নথিপত্র অডিট চেকলিস্ট · Statutory Audit</span>
+                      <span><app-bi bn="আইনি গ্রহণযোগ্যতা ও নথিপত্র অডিট চেকলিস্ট" en="Statutory Audit"></app-bi></span>
                       <span class="case-ref-chip">({{ selectedCase.reference }})</span>
                     </h4>
                     <p class="audit-hero-desc">
-                      বিজ্ঞ আইনজীবী / প্যারালেগাল হিসেবে মামলার আঞ্চলিক এখতিয়ার, তামাদি মেয়াদ, নথিপত্র ও আইনি ধারা যাচাই করুন।
-                      <span class="block mt-0.5 text-xs text-slate-500 font-normal">Audit territorial jurisdiction, limitation period, documentary annexures, and statutory grounds.</span>
+                      <app-bi bn="বিজ্ঞ আইনজীবী / প্যারালেগাল হিসেবে মামলার আঞ্চলিক এখতিয়ার, তামাদি মেয়াদ, নথিপত্র ও আইনি ধারা যাচাই করুন।" en="Audit territorial jurisdiction, limitation period, documentary annexures, and statutory grounds."></app-bi>
                     </p>
                   </div>
 
@@ -663,7 +651,7 @@
                       (click)="markAllChecklistItems(selectedCase)"
                       class="btn-mark-all"
                     >
-                      <span>✓ সব যাচাই সম্পন্ন করুন · Mark All Verified</span>
+                      <span>✓ <app-bi bn="সব যাচাই সম্পন্ন করুন" en="Mark All Verified" short></app-bi></span>
                     </button>
                   </div>
                 </div>
@@ -672,12 +660,11 @@
                 <div class="progress-track-wrapper">
                   <div class="progress-label-row">
                     <span class="progress-score-text">
-                      <strong>আইনি প্রস্তুতি স্কোর · Readiness Score:</strong>
-                      <span class="progress-percent">{{ formatBengaliNumber(getChecklistScore(selectedCase)) }}%</span>
+                      <strong><app-bi bn="আইনি প্রস্তুতি স্কোর" en="Readiness Score"></app-bi></strong>
+                      <span class="progress-percent">{{ langService.num(getChecklistScore(selectedCase)) }}%</span>
                     </span>
                     <span class="progress-count-text">
-                      {{ formatBengaliNumber(getChecklistCompletedCount(selectedCase)) }} সম্পন্ন / মোট
-                      {{ formatBengaliNumber(getLegalChecklist(selectedCase).length) }} দফা · Completed
+                      {{ langService.num(getChecklistCompletedCount(selectedCase)) }} / {{ langService.num(getLegalChecklist(selectedCase).length) }} {{ langService.t('দফা সম্পন্ন', 'completed') }}
                     </span>
                   </div>
                   <div class="progress-bar-track">
@@ -693,8 +680,8 @@
               <div class="prototype-notice-card">
                 <span class="prototype-notice-icon">📌</span>
                 <div class="prototype-notice-content">
-                  <strong>আইনি মানদণ্ড ও যাচাইকরণ কাঠামো · Statutory Verification Framework:</strong>
-                  এই চেকলিস্টটি সহকারী জজ আদালত ও লিগ্যাল এইড ফাইলিং স্ট্যান্ডার্ড অনুযায়ী প্রদর্শিত হচ্ছে। পরবর্তী সংস্করণে ই-কোর্ট এভিডেন্স ভল্ট ও ডিজিটাল স্বাক্ষরের সাথে সরাসরি সমন্বিত থাকবে।
+                  <strong><app-bi bn="আইনি মানদণ্ড ও যাচাইকরণ কাঠামো" en="Statutory Verification Framework" short></app-bi></strong>
+                  <app-bi bn="এই চেকলিস্টটি সহকারী জজ আদালত ও লিগ্যাল এইড ফাইলিং স্ট্যান্ডার্ড অনুযায়ী প্রদর্শিত হচ্ছে। পরবর্তী সংস্করণে ই-কোর্ট এভিডেন্স ভল্ট ও ডিজিটাল স্বাক্ষরের সাথে সরাসরি সমন্বিত থাকবে।" en="This checklist follows Assistant Judge Court and legal aid filing standards. A future version will integrate with the e-court evidence vault and digital signatures." short></app-bi>
                 </div>
               </div>
 
@@ -716,26 +703,26 @@
                     <div class="check-item-body">
                       <div class="check-item-top">
                         <div class="check-item-title-row">
-                          <span class="check-item-title">{{ item.title }}</span>
+                          <span class="check-item-title">{{ langService.known(item.title) }}</span>
                           @if (item.isMandatory) {
-                            <span class="mandatory-pill">আবশ্যক · Mandatory</span>
+                            <span class="mandatory-pill"><app-bi bn="আবশ্যক" en="Mandatory" short></app-bi></span>
                           }
                         </div>
 
                         <span class="statutory-section-tag">
-                          § {{ item.statutoryBasis }}
+                          § {{ langService.known(item.statutoryBasis) }}
                         </span>
                       </div>
 
-                      <p class="check-item-desc">{{ item.description }}</p>
+                      <p class="check-item-desc">{{ langService.known(item.description) }}</p>
 
                       <div class="check-item-status-pill" [class.verified]="item.isChecked" [class.pending]="!item.isChecked">
                         @if (item.isChecked) {
                           <span class="status-dot-verified"></span>
-                          <span>বিজ্ঞ আইনজীবী কর্তৃক নিরীক্ষিত ও নিশ্চিতকৃত · Verified by Advocate</span>
+                          <span><app-bi bn="বিজ্ঞ আইনজীবী কর্তৃক নিরীক্ষিত ও নিশ্চিতকৃত" en="Verified by Advocate" short></app-bi></span>
                         } @else {
                           <span class="status-dot-pending"></span>
-                          <span>যাচাই বাকি / পর্যালোচনা প্রয়োজন · Verification Pending</span>
+                          <span><app-bi bn="যাচাই বাকি / পর্যালোচনা প্রয়োজন" en="Verification Pending" short></app-bi></span>
                         }
                       </div>
                     </div>
@@ -746,17 +733,17 @@
               <!-- Advocate's Statutory Opinion / Notes Box -->
               <div class="advocate-notes-box">
                 <label class="advocate-notes-label">
-                  <span>📝 বিজ্ঞ আইনজীবীর পর্যবেক্ষণ ও আইনি মতামত · Advocate's Legal Opinion:</span>
+                  <span>📝 <app-bi bn="বিজ্ঞ আইনজীবীর পর্যবেক্ষণ ও আইনি মতামত" en="Advocate's Legal Opinion"></app-bi></span>
                 </label>
                 <textarea
                   [(ngModel)]="selectedCase.advocateNotes"
                   rows="3"
                   class="advocate-notes-textarea"
-                  placeholder="মামলার গ্রহণযোগ্যতা, তামাদি বিষয় বা অতিরিক্ত নথিপত্র সম্পর্কিত বিশেষ নোট এখানে লিখুন... / Enter statutory remarks or filing notes..."
+                  [placeholder]="langService.t('মামলার গ্রহণযোগ্যতা, তামাদি বিষয় বা অতিরিক্ত নথিপত্র সম্পর্কিত বিশেষ নোট এখানে লিখুন...', 'Enter statutory remarks or filing notes...')"
                 ></textarea>
                 <div class="advocate-notes-footer">
-                  <span>এই মতামতটি খসড়া দরখাস্তের অফিসিয়াল কভার নোটে সংরক্ষিত থাকবে · Attached to Official Case File</span>
-                  <span class="lawyer-sign-tag">আইনজীবী স্বাক্ষর প্রস্তুত · Ready for Signature</span>
+                  <span><app-bi bn="এই মতামতটি খসড়া দরখাস্তের অফিসিয়াল কভার নোটে সংরক্ষিত থাকবে" en="Attached to Official Case File" short></app-bi></span>
+                  <span class="lawyer-sign-tag"><app-bi bn="আইনজীবী স্বাক্ষর প্রস্তুত" en="Ready for Signature" short></app-bi></span>
                 </div>
               </div>
             </div>
@@ -767,8 +754,7 @@
             <div class="para-detail-body">
               <!-- Navy Header Bar -->
               <div class="summary-header-bar">
-                {{ selectedCase.templateTitle || selectedCase.categoryDisplay }}
-                · কেস সারসংক্ষেপ ও তথ্য · Case Summary & Dossier · {{ selectedCase.reference }}
+                {{ langService.t('কেস সারসংক্ষেপ', 'Case summary') }} · {{ selectedCase.reference }}
               </div>
 
               <!-- Structured Case Summary Table -->
@@ -779,22 +765,22 @@
 
                     <div class="summary-val">
                       @if (!isEditingSummary) {
-                        <div class="summary-val-text">{{ field.value }}</div>
+                        <div class="summary-val-text">{{ langService.known(field.value) }}</div>
 
                         <!-- Badges -->
                         @if (field.badge === "high-confidence") {
-                          <span class="badge-confidence">high confidence</span>
+                          <span class="badge-confidence"><app-bi short bn="উচ্চ নির্ভরযোগ্য" en="High confidence"></app-bi></span>
                         } @else if (field.badge === "inferred") {
                           <span class="badge-inferred">
                             <span>{{
-                              field.badgeText || "অনুমানকৃত / Inferred"
+                              langService.t('অনুমানকৃত', 'Inferred')
                             }}</span>
                           </span>
                         } @else if (field.badge === "none-raised") {
-                          <span class="badge-none-raised">none raised</span>
+                          <span class="badge-none-raised"><app-bi short bn="উত্থাপিত হয়নি" en="None raised"></app-bi></span>
                         } @else if (field.badge === "verified") {
                           <span class="badge-verified"
-                            >✓ যাচাইকৃত / Verified</span
+                            >✓ <app-bi bn="যাচাইকৃত" en="Verified" short></app-bi></span
                           >
                         }
                       } @else {
@@ -809,7 +795,7 @@
                           @if (field.isInferred) {
                             <span
                               class="text-amber-600 text-sm shrink-0"
-                              title="অনুমানকৃত ফিল্ড সম্পাদনা"
+                              [title]="langService.t('অনুমানকৃত ফিল্ড সম্পাদনা', 'Edit inferred field')"
                               >✏️</span
                             >
                           }
@@ -817,7 +803,7 @@
 
                         @if (field.badge === "inferred") {
                           <span class="badge-inferred text-[10px]">
-                            <span>✏️ অনুমানকৃত ফিল্ডটি সংশোধন করুন</span>
+                            <span>✏️ <app-bi bn="অনুমানকৃত ফিল্ডটি সংশোধন করুন" en="Correct this inferred field" short></app-bi></span>
                           </span>
                         }
                       }
@@ -835,22 +821,22 @@
                     class="audio-play-btn"
                     (click)="toggleAudioPlayback()"
                     [title]="
-                      isPlayingAudio ? 'অডিও থামান' : 'ক্লায়েন্টের অডিও শুনুন'
+                      isPlayingAudio ? langService.t('অডিও থামান', 'Stop audio') : langService.t('ক্লায়েন্টের অডিও শুনুন', 'Play client audio')
                     "
                   >
                     <span>{{ isPlayingAudio ? "⏸" : "▶" }}</span>
                   </button>
 
                   <div class="audio-info">
-                    <div>ক্লায়েন্টের অডিও</div>
-                    <span>{{ selectedCase.audioDuration }} · মূল রেকর্ডিং</span>
+                    <div><app-bi bn="ক্লায়েন্টের অডিও" en="Client audio"></app-bi></div>
+                    <span>{{ selectedCase.audioDuration }} · {{ langService.t('মূল রেকর্ডিং', 'Original recording') }}</span>
                   </div>
                 </div>
 
                 <!-- Right Speech-to-Text Raw Transcript Column -->
                 <div class="transcript-col">
                   <div class="transcript-title">
-                    Speech-to-text · raw transcript
+                    <app-bi short bn="মূল বক্তব্যের প্রতিলিপি" en="Raw transcript"></app-bi>
                   </div>
                   <p class="text-xs text-gray-700 leading-relaxed italic m-0">
                     {{ selectedCase.rawTranscript }}
@@ -868,8 +854,8 @@
                   tabindex="0"
                   [title]="
                     isQuestionRepliesOpen
-                      ? 'প্রশ্নব্যাংকের প্রশ্নোত্তর তালিকা সংকুচিত করুন'
-                      : 'প্রশ্নব্যাংক অনুযায়ী ক্লায়েন্টের উত্তর দেখতে চাপ দিন'
+                      ? langService.t('প্রশ্নোত্তর তালিকা সংকুচিত করুন', 'Collapse the responses')
+                      : langService.t('ক্লায়েন্টের উত্তর দেখতে চাপ দিন', 'Show the client responses')
                   "
                 >
                   <div class="flex items-center gap-3 flex-wrap">
@@ -877,35 +863,34 @@
                     <div>
                       <div class="flex items-center gap-2 flex-wrap">
                         <h4 class="para-qb-title">
-                          প্রশ্নব্যাংক অনুযায়ী ক্লায়েন্টের প্রশ্নোত্তর ও জবানবন্দি · Question Bank Responses
+                          <app-bi bn="প্রশ্নব্যাংক অনুযায়ী ক্লায়েন্টের প্রশ্নোত্তর ও জবানবন্দি" en="Question Bank Responses"></app-bi>
                         </h4>
                         <span class="badge-category-pill"
-                          >বিষয় · Area: {{ selectedCase.categoryDisplay }}</span
+                          >{{ categoryName(selectedCase) }}</span
                         >
                       </div>
                       <div class="para-qb-sub">
                         <span class="badge-counter-answered">
                           ✓
                           {{
-                            formatBengaliNumber(getAnsweredCount(selectedCase))
-                          }} প্রাপ্ত · Answered
+                            langService.num(getAnsweredCount(selectedCase))
+                          }} {{ langService.t('প্রাপ্ত', 'answered') }}
                         </span>
                         <span>·</span>
                         <span class="badge-counter-unanswered">
                           ⏳
                           {{
-                            formatBengaliNumber(
+                            langService.num(
                               getUnansweredCount(selectedCase)
                             )
-                          }} বাকি · Pending
+                          }} {{ langService.t('বাকি', 'pending') }}
                         </span>
                         <span
-                          >(মোট
-                          {{
-                            formatBengaliNumber(
+                          >({{ langService.t('মোট', 'total') }}                           {{
+                            langService.num(
                               getQuestionReplies(selectedCase).length
                             )
-                          }} প্রশ্ন · Total)</span
+                          }})</span
                         >
                       </div>
                     </div>
@@ -928,8 +913,8 @@
                           [class.active]="qrFilterMode === 'all'"
                           (click)="setQrFilter('all')"
                         >
-                          সব প্রশ্ন · All ({{
-                            formatBengaliNumber(
+                          {{ langService.t('সব প্রশ্ন', 'All') }} ({{
+                            langService.num(
                               getQuestionReplies(selectedCase).length
                             )
                           }})
@@ -940,8 +925,8 @@
                           [class.active]="qrFilterMode === 'answered'"
                           (click)="setQrFilter('answered')"
                         >
-                          উত্তর প্রাপ্ত · Answered ({{
-                            formatBengaliNumber(getAnsweredCount(selectedCase))
+                          {{ langService.t('উত্তর প্রাপ্ত', 'Answered') }} ({{
+                            langService.num(getAnsweredCount(selectedCase))
                           }})
                         </button>
                       </div>
@@ -955,8 +940,8 @@
                         (click)="togglePlayAllReplies()"
                         [title]="
                           isPlayingAllReplies
-                            ? 'ধারাবাহিক প্লেব্যাক বন্ধ করুন | Stop Audio'
-                            : 'সব প্রশ্ন ও উত্তর ধারাবাহিকভাবে বাংলায় শুনুন | Listen All'
+                            ? langService.t('প্লেব্যাক বন্ধ করুন', 'Stop audio')
+                            : langService.t('সব প্রশ্ন ও উত্তর বাংলায় শুনুন', 'Listen to all in Bangla')
                         "
                       >
                         <span class="playall-icon">{{
@@ -964,8 +949,8 @@
                         }}</span>
                         <span>{{
                           isPlayingAllReplies
-                            ? "থামান · Stop"
-                            : "সব শুনুন · Listen All"
+                            ? langService.t('থামান', 'Stop')
+                            : langService.t('সব শুনুন', 'Listen to all')
                         }}</span>
                       </button>
                     }
@@ -976,11 +961,11 @@
                       class="para-qb-toggle-btn"
                       (click)="toggleQuestionReplies()"
                       [title]="
-                        isQuestionRepliesOpen ? 'লুকান | Hide' : 'বিস্তারিত দেখুন | Expand'
+                        isQuestionRepliesOpen ? langService.t('লুকান', 'Hide') : langService.t('বিস্তারিত দেখুন', 'Expand')
                       "
                     >
                       <span>{{
-                        isQuestionRepliesOpen ? "সংকুচিত · Hide" : "দেখুন · Expand"
+                        isQuestionRepliesOpen ? langService.t('সংকুচিত', 'Hide') : langService.t('দেখুন', 'Expand')
                       }}</span>
                       <span
                         class="toggle-arrow"
@@ -999,10 +984,10 @@
                         <div class="flex items-center gap-2">
                           <span class="audio-wave-dot"></span>
                           <span class="text-xs font-semibold text-[#005A44]">
-                            প্রশ্ন
+                            {{ langService.t('অডিও চলছে — প্রশ্ন', 'Now playing — question') }}
                             {{
-                              formatBengaliNumber(currentlyPlayingQrIndex)
-                            }}-এর বাংলা অডিও পাঠ চলছে...
+                              langService.num(currentlyPlayingQrIndex)
+                            }}
                           </span>
                         </div>
                         <button
@@ -1010,7 +995,7 @@
                           class="text-xs text-red-600 font-bold hover:underline"
                           (click)="stopPlayingReplies()"
                         >
-                          ✕ অডিও থামান
+                          ✕ <app-bi bn="অডিও থামান" en="Stop audio"></app-bi>
                         </button>
                       </div>
                     }
@@ -1023,8 +1008,8 @@
                         <p>
                           {{
                             qrFilterMode === "answered"
-                              ? "এই কেসে এখনও কোনো প্রশ্নের সরাসরি উত্তর নথিভুক্ত হয়নি।"
-                              : "কোনো প্রশ্ন পাওয়া যায়নি।"
+                              ? langService.t('এই কেসে এখনও কোনো প্রশ্নের সরাসরি উত্তর নথিভুক্ত হয়নি।', 'No direct answers have been recorded for this case yet.')
+                              : langService.t('কোনো প্রশ্ন পাওয়া যায়নি।', 'No questions found.')
                           }}
                         </p>
                       </div>
@@ -1049,8 +1034,8 @@
                                   class="para-qb-step-badge"
                                   [class.answered]="qr.isAnswered"
                                 >
-                                  প্রশ্ন
-                                  {{ formatBengaliNumber(qr.questionNumber) }}
+                                  {{ langService.t('প্রশ্ন', 'Question') }}
+                                  {{ langService.num(qr.questionNumber) }}
                                 </span>
 
                                 @if (qr.questionId) {
@@ -1061,11 +1046,11 @@
 
                                 @if (qr.isAnswered) {
                                   <span class="badge-confidence"
-                                    >✓ উত্তর প্রাপ্ত</span
+                                    >✓ <app-bi bn="উত্তর প্রাপ্ত" en="Answered" short></app-bi></span
                                   >
                                 } @else {
                                   <span class="badge-none-raised"
-                                    >⏳ অনুত্তরিত</span
+                                    >⏳ <app-bi bn="অনুত্তরিত" en="Unanswered" short></app-bi></span
                                   >
                                 }
                               </div>
@@ -1082,12 +1067,11 @@
                               >
                                 <div class="para-qb-reply-header">
                                   <span class="reply-label"
-                                    >🗣️ ক্লায়েন্টের প্রদত্ত জবানবন্দি /
-                                    উত্তর:</span
+                                    >🗣️ <app-bi bn="ক্লায়েন্টের প্রদত্ত জবানবন্দি / উত্তর:" en="Client's statement / answer:"></app-bi></span
                                   >
                                   @if (qr.isVoice && qr.isAnswered) {
                                     <span class="badge-voice-recorded"
-                                      >🎙️ মূল অডিও রেকর্ড</span
+                                      >🎙️ <app-bi bn="মূল অডিও রেকর্ড" en="Original recording" short></app-bi></span
                                     >
                                   }
                                 </div>
@@ -1098,7 +1082,7 @@
                                   {{
                                     qr.isAnswered
                                       ? "“" + qr.reply + "”"
-                                      : "তথ্য এখনও প্রদান করা হয়নি (পরবর্তী তদন্ত বা শুনানিতে সংগ্রহযোগ্য)"
+                                      : langService.t('তথ্য এখনও প্রদান করা হয়নি (পরবর্তী তদন্ত বা শুনানিতে সংগ্রহযোগ্য)', 'Not provided yet (can be collected at a later interview or hearing)')
                                   }}
                                 </p>
                               </div>
@@ -1115,8 +1099,8 @@
                                 (click)="togglePlayQr(qr)"
                                 [title]="
                                   currentlyPlayingQrIndex === qr.questionNumber
-                                    ? 'প্লেব্যাক বন্ধ করুন'
-                                    : 'বাংলায় প্রশ্ন ও উত্তর শুনুন'
+                                    ? langService.t('প্লেব্যাক বন্ধ করুন', 'Stop playback')
+                                    : langService.t('বাংলায় প্রশ্ন ও উত্তর শুনুন', 'Listen in Bangla')
                                 "
                               >
                                 <span class="listen-icon">{{
@@ -1126,8 +1110,8 @@
                                 }}</span>
                                 <span class="listen-label">{{
                                   currentlyPlayingQrIndex === qr.questionNumber
-                                    ? "থামান"
-                                    : "শুনুন"
+                                    ? langService.t('থামান', 'Stop')
+                                    : langService.t('শুনুন', 'Listen')
                                 }}</span>
                               </button>
                             </div>
@@ -1149,9 +1133,9 @@
                     type="button"
                     class="btn-edit-summary"
                     (click)="toggleEditSummary()"
-                    title="তথ্য সম্পাদনা করুন | Edit Summary"
+                    [title]="langService.t('তথ্য সম্পাদনা করুন', 'Edit Summary')"
                   >
-                    <span>✎ সারসংক্ষেপ সম্পাদনা · Edit Summary</span>
+                    <span>✎ <app-bi bn="সারসংক্ষেপ সম্পাদনা" en="Edit Summary" short></app-bi></span>
                   </button>
 
                   <!-- 2. Separate Approve Case Button -->
@@ -1160,18 +1144,18 @@
                       type="button"
                       class="btn-approve-pdf bg-[#102a43] hover:bg-[#091a2a] text-white font-semibold flex items-center gap-1.5 shadow-sm"
                       (click)="approveCase()"
-                      title="কেসটি চূড়ান্ত অনুমোদন করুন | Approve Case"
+                      [title]="langService.t('কেসটি চূড়ান্ত অনুমোদন করুন', 'Approve Case')"
                     >
-                      <span>✓ অনুমোদন করুন · Approve</span>
+                      <span>✓ <app-bi bn="অনুমোদন করুন" en="Approve" short></app-bi></span>
                     </button>
                   } @else {
                     <button
                       type="button"
                       class="btn-approve-pdf !bg-emerald-600 text-white font-semibold flex items-center gap-1.5 cursor-default opacity-90"
                       disabled
-                      title="কেসটি ইতিমধ্যে অনুমোদিত"
+                      [title]="langService.t('কেসটি ইতিমধ্যে অনুমোদিত', 'Case already approved')"
                     >
-                      <span>✓ অনুমোদিত · Approved</span>
+                      <span>✓ <app-bi bn="অনুমোদিত" en="Approved" short></app-bi></span>
                     </button>
                   }
 
@@ -1182,12 +1166,11 @@
                       class="btn-approve-pdf"
                       (click)="downloadOfficialBackendPdf()"
                       [disabled]="isDownloadingPdf"
-                      title="অফিসিয়াল আইনি আবেদন PDF ডাউনলোড করুন | Download Petition PDF"
+                      [title]="langService.t('অফিসিয়াল আইনি আবেদন PDF ডাউনলোড করুন', 'Download Petition PDF')"
                     >
                       <span>{{
                         isDownloadingPdf
-                          ? "⏳ PDF তৈরি হচ্ছে..."
-                          : "📥 PDF ডাউনলোড · Download PDF"
+                          ? langService.t('PDF তৈরি হচ্ছে...', 'Preparing PDF...') : langService.t('PDF ডাউনলোড', 'Download PDF')
                       }}</span>
                     </button>
                   }
@@ -1197,9 +1180,9 @@
                     type="button"
                     class="btn-reassign-slot"
                     (click)="openReslotModal()"
-                    title="সময়সূচী পুনঃনির্ধারণ করুন | Reassign Slot"
+                    [title]="langService.t('সময়সূচী পুনঃনির্ধারণ করুন', 'Reassign Slot')"
                   >
-                    <span>📅 স্লট পুনর্নির্ধারণ · Reassign Slot</span>
+                    <span>📅 <app-bi bn="স্লট পুনর্নির্ধারণ" en="Reassign Slot" short></app-bi></span>
                   </button>
                 } @else {
                   <!-- Save Changes / Cancel Edit Actions -->
@@ -1208,7 +1191,7 @@
                     class="btn-reassign-slot"
                     (click)="cancelEdit()"
                   >
-                    <span>✕ বাতিল · Cancel</span>
+                    <span>✕ <app-bi bn="বাতিল" en="Cancel" short></app-bi></span>
                   </button>
 
                   <button
@@ -1216,7 +1199,7 @@
                     class="btn-approve-pdf !bg-emerald-700 hover:!bg-emerald-800"
                     (click)="saveSummaryEdits()"
                   >
-                    <span>✓ সংরক্ষণ করুন · Save Summary</span>
+                    <span>✓ <app-bi bn="সংরক্ষণ করুন" en="Save Summary" short></app-bi></span>
                   </button>
                 }
               </div>
@@ -1233,7 +1216,7 @@
       <div class="modal-backdrop" (click)="closeReslotModal()">
         <div class="modal-card" (click)="$event.stopPropagation()">
           <div class="modal-header">
-            <h3>সময়সূচী পুনঃনির্ধারণ · Reassign Clinic Slot</h3>
+            <h3><app-bi bn="সময়সূচী পুনঃনির্ধারণ" en="Reassign Clinic Slot"></app-bi></h3>
             <button
               type="button"
               class="modal-close-btn"
@@ -1246,7 +1229,7 @@
           <div class="modal-body">
             <!-- Auto-populated Case ID -->
             <div class="form-group">
-              <label class="form-label">কেস আইডি · Case Reference ID</label>
+              <label class="form-label"><app-bi bn="কেস আইডি" en="Case Reference ID"></app-bi></label>
               <input
                 type="text"
                 class="form-input bg-[#F6F3EC] font-bold text-[#005A44] cursor-not-allowed"
@@ -1257,7 +1240,7 @@
 
             <!-- Date Picker -->
             <div class="form-group">
-              <label class="form-label">তারিখ নির্বাচন করুন · Consultation Date</label>
+              <label class="form-label"><app-bi bn="তারিখ নির্বাচন করুন" en="Consultation Date"></app-bi></label>
               <input
                 type="date"
                 class="form-input cursor-pointer"
@@ -1267,7 +1250,7 @@
 
             <!-- Time Picker -->
             <div class="form-group">
-              <label class="form-label">সময় নির্ধারণ করুন · Time Slot</label>
+              <label class="form-label"><app-bi bn="সময় নির্ধারণ করুন" en="Time Slot"></app-bi></label>
               <input
                 type="time"
                 class="form-input cursor-pointer"
@@ -1278,32 +1261,24 @@
             <!-- Assigned Paralegal / Panel Lawyer -->
             <div class="form-group">
               <label class="form-label"
-                >দায়িত্বপ্রাপ্ত কর্মকর্তা বা প্যানেল আইনজীবী · Assigned Advocate</label
+                ><app-bi bn="দায়িত্বপ্রাপ্ত কর্মকর্তা বা প্যানেল আইনজীবী" en="Assigned Advocate"></app-bi></label
               >
               <select class="form-input" [(ngModel)]="reslotCounselor">
-                <option value="এডভোকেট সুলতানা কামাল (প্যানেল আইনজীবী)">
-                  এডভোকেট সুলতানা কামাল (প্যানেল আইনজীবী) · Adv. Sultana Kamal
-                </option>
-                <option value="এডভোকেট রফিকুল ইসলাম (পারিবারিক আদালত)">
-                  এডভোকেট রফিকুল ইসলাম (পারিবারিক আদালত) · Adv. Rafiqul Islam
-                </option>
-                <option value="প্যারালেগাল হেল্পডেস্ক - ১ (উত্তরা অফিস)">
-                  প্যারালেগাল হেল্পডেস্ক - ১ (উত্তরা অফিস) · Paralegal Helpdesk 1
-                </option>
-                <option value="জাতীয় লিগ্যাল এইড অফিসার (ঢাকা)">
-                  জাতীয় লিগ্যাল এইড অফিসার (ঢাকা) · NLASO Legal Aid Officer
-                </option>
+                <option value="এডভোকেট সুলতানা কামাল (প্যানেল আইনজীবী)">{{ langService.t('এডভোকেট সুলতানা কামাল (প্যানেল আইনজীবী)', 'Adv. Sultana Kamal') }}</option>
+                <option value="এডভোকেট রফিকুল ইসলাম (পারিবারিক আদালত)">{{ langService.t('এডভোকেট রফিকুল ইসলাম (পারিবারিক আদালত)', 'Adv. Rafiqul Islam') }}</option>
+                <option value="প্যারালেগাল হেল্পডেস্ক - ১ (উত্তরা অফিস)">{{ langService.t('প্যারালেগাল হেল্পডেস্ক - ১ (উত্তরা অফিস)', 'Paralegal Helpdesk 1') }}</option>
+                <option value="জাতীয় লিগ্যাল এইড অফিসার (ঢাকা)">{{ langService.t('জাতীয় লিগ্যাল এইড অফিসার (ঢাকা)', 'NLASO Legal Aid Officer') }}</option>
               </select>
             </div>
 
             <!-- Consultation Notes -->
             <div class="form-group">
-              <label class="form-label">পরামর্শের বিশেষ নোট · Consultation Notes</label>
+              <label class="form-label"><app-bi bn="পরামর্শের বিশেষ নোট" en="Consultation Notes"></app-bi></label>
               <textarea
                 class="form-input"
                 rows="2"
                 [(ngModel)]="reslotNotes"
-                placeholder="বিশেষ নির্দেশনা বা শুনানির নোট... / Enter special notes for clinic appointment..."
+                [placeholder]="langService.t('বিশেষ নির্দেশনা বা শুনানির নোট...', 'Enter special notes for clinic appointment...')"
               ></textarea>
             </div>
           </div>
@@ -1314,10 +1289,10 @@
               class="btn-reassign-slot"
               (click)="closeReslotModal()"
             >
-              বাতিল করুন · Cancel
+              <app-bi bn="বাতিল করুন" en="Cancel" short></app-bi>
             </button>
             <button type="button" class="btn-approve-pdf" (click)="bookSlot()">
-              বুক করুন · Confirm Slot
+              <app-bi bn="বুক করুন" en="Confirm Slot" short></app-bi>
             </button>
           </div>
         </div>
@@ -1514,18 +1489,17 @@
 
             <div class="profile-modal-head-inner">
               <div class="profile-modal-avatar">
-                {{ currentUser.avatarInitials }}
+                {{ langService.known(currentUser.avatarInitials) }}
               </div>
               <div>
                 <h3 class="profile-modal-title">
-                  <span>{{ currentUser.nameBangla }}</span>
+                  <app-bi [bn]="currentUser.nameBangla" [en]="currentUser.nameEnglish"></app-bi>
                   <span class="profile-verified-pill"
-                    >✓ {{ currentUser.verifiedStatus }}</span
+                    >✓ {{ langService.known(currentUser.verifiedStatus) }}</span
                   >
                 </h3>
-                <p class="profile-modal-sub">{{ currentUser.nameEnglish }}</p>
                 <p class="profile-modal-desig">
-                  {{ currentUser.designationBangla }}
+                  {{ langService.t(currentUser.designationBangla, currentUser.designationEnglish) }}
                 </p>
               </div>
             </div>
@@ -1536,7 +1510,7 @@
             <!-- Professional Credentials Grid -->
             <div class="profile-credentials-grid">
               <div class="cred-card">
-                <span class="cred-label">সনদ / তালিকাভুক্তি নম্বর:</span>
+                <span class="cred-label"><app-bi bn="সনদ / তালিকাভুক্তি নম্বর:" en="Sanad / enrolment number:"></app-bi></span>
                 <span class="cred-val sanad-val">{{
                   currentUser.sanadNumber
                 }}</span>
@@ -1547,13 +1521,13 @@
                     display: block;
                     margin-top: 2px;
                   "
-                  >{{ currentUser.enrolmentYear }}</span
+                  >{{ langService.known(currentUser.enrolmentYear) }}</span
                 >
               </div>
 
               <div class="cred-card">
-                <span class="cred-label">আইনজীবী সমিতি (Bar Association):</span>
-                <span class="cred-val">{{ currentUser.barAssociation }}</span>
+                <span class="cred-label"><app-bi bn="আইনজীবী সমিতি (Bar Association):" en="Bar association:"></app-bi></span>
+                <span class="cred-val">{{ langService.known(currentUser.barAssociation) }}</span>
                 <span
                   style="
                     font-size: 10.5px;
@@ -1561,18 +1535,18 @@
                     display: block;
                     margin-top: 2px;
                   "
-                  >নিয়মিত সদস্য ও প্যানেল আইনজীবী</span
+                  ><app-bi bn="নিয়মিত সদস্য ও প্যানেল আইনজীবী" en="Regular member and panel advocate"></app-bi></span
                 >
               </div>
 
               <div class="cred-card">
-                <span class="cred-label">অন্তর্ভুক্ত বিচারালয় ও এখতিয়ার:</span>
-                <span class="cred-val">{{ currentUser.practicingCourts }}</span>
+                <span class="cred-label"><app-bi bn="অন্তর্ভুক্ত বিচারালয় ও এখতিয়ার:" en="Practising courts and jurisdiction:"></app-bi></span>
+                <span class="cred-val">{{ langService.known(currentUser.practicingCourts) }}</span>
               </div>
 
               <div class="cred-card">
-                <span class="cred-label">অফিসিয়াল চেম্বার ও যোগাযোগ:</span>
-                <span class="cred-val">{{ currentUser.chamberAddress }}</span>
+                <span class="cred-label"><app-bi bn="অফিসিয়াল চেম্বার ও যোগাযোগ:" en="Official chamber and contact:"></app-bi></span>
+                <span class="cred-val">{{ langService.known(currentUser.chamberAddress) }}</span>
                 <span
                   style="
                     font-size: 11px;
@@ -1592,7 +1566,7 @@
           <div class="modal-footer">
             <button type="button" (click)="logout()" class="btn-logout">
               <span>🚪</span>
-              <span>লগআউট করুন (Logout)</span>
+              <span><app-bi bn="লগআউট করুন" en="Logout" short></app-bi></span>
             </button>
 
             <button
@@ -1600,7 +1574,7 @@
               (click)="closeProfileModal()"
               class="btn-close-modal"
             >
-              বন্ধ করুন (Close)
+              <app-bi bn="বন্ধ করুন" en="Close" short></app-bi>
             </button>
           </div>
         </div>

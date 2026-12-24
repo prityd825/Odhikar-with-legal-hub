@@ -49,7 +49,7 @@ export function getDefaultLegalChecklist(category?: string): LegalChecklistItem[
     {
       id: 'chk-jurisdiction',
       category: 'jurisdiction',
-      title: 'আঞ্চলিক ও বিষয়ভিত্তিক এখতিয়ার যাচাই (Territorial Jurisdiction)',
+      title: 'আঞ্চলিক ও বিষয়ভিত্তিক এখতিয়ার যাচাই',
       description: 'ঘটনার স্থান বা বিবাদীর স্থায়ী/বর্তমান বাসস্থান অনুযায়ী সংশ্লিষ্ট পারিবারিক আদালত বা ম্যাজিস্ট্রেট আদালত এখতিয়ারভুক্ত।',
       statutoryBasis: 'পারিবারিক আদালত আইন ২০২৩, ধারা ৪ ও ৫',
       isChecked: true,
@@ -58,7 +58,7 @@ export function getDefaultLegalChecklist(category?: string): LegalChecklistItem[
     {
       id: 'chk-limitation',
       category: 'jurisdiction',
-      title: 'তামাদি মেয়াদ ও কার্যকারণ নিরীক্ষা (Statutory Limitation Audit)',
+      title: 'তামাদি মেয়াদ ও কার্যকারণ নিরীক্ষা',
       description: 'ঘটনার সংঘটন তারিখ হতে তামাদি আইন ১৯০৮ অনুযায়ী নির্ধারিত মেয়াদের মধ্যে প্রতিকার প্রার্থনা করা হয়েছে কি না।',
       statutoryBasis: 'Limitation Act 1908 (Schedule 1)',
       isChecked: true,
@@ -67,7 +67,7 @@ export function getDefaultLegalChecklist(category?: string): LegalChecklistItem[
     {
       id: 'chk-cause',
       category: 'compliance',
-      title: 'সুনির্দিষ্ট আইনি ধারা ও মামলার সারবত্তা (Prima Facie Merit)',
+      title: 'সুনির্দিষ্ট আইনি ধারা ও মামলার সারবত্তা',
       description: 'দাবিকৃত দেনমোহর, ভরণপোষণ, যৌতুক নিরোধ বা পারিবারিক সহিংসতার প্রযোজ্য ধারাসমূহ সঠিকভাবে চিহ্নিত।',
       statutoryBasis: 'যৌতুক নিরোধ ২০১৮ / দণ্ডবিধি ১৮৬০',
       isChecked: true,
@@ -76,7 +76,7 @@ export function getDefaultLegalChecklist(category?: string): LegalChecklistItem[
     {
       id: 'chk-marriage-doc',
       category: 'evidence',
-      title: 'বিবাহের মূল কাবিননামা / রেজিস্ট্রি দলিল যাচাই (Nikahnama Copy)',
+      title: 'বিবাহের মূল কাবিননামা / রেজিস্ট্রি দলিল যাচাই',
       description: 'দেনমোহর ও ভরণপোষণের দাবির সমর্থনে নিকাহনামা/তালাক নোটিশের সত্যায়িত অনুলিপি বা তলবযোগ্যতার রেকর্ড প্রস্তুত।',
       statutoryBasis: 'মুসলিম বিবাহ ও তালাক (নিবন্ধন) আইন ১৯৭৪',
       isChecked: true,
@@ -85,7 +85,7 @@ export function getDefaultLegalChecklist(category?: string): LegalChecklistItem[
     {
       id: 'chk-nid-doc',
       category: 'evidence',
-      title: 'আবেদনকারীর জাতীয় পরিচয়পত্র / জন্মনিবন্ধন কপি (NID Copy)',
+      title: 'আবেদনকারীর জাতীয় পরিচয়পত্র / জন্মনিবন্ধন কপি',
       description: 'আবেদনকারীর পরিচিতি, স্থায়ী ঠিকানা ও নাগরিক পরিচিতি নম্বর এনআইডি সার্ভার যাচাইযোগ্য।',
       statutoryBasis: 'নাগরিক প্রমাণ ও সনাক্তকরণ বিধিমালা',
       isChecked: true,
@@ -103,7 +103,7 @@ export function getDefaultLegalChecklist(category?: string): LegalChecklistItem[
     {
       id: 'chk-gd',
       category: 'evidence',
-      title: 'থানা জিডি / পুলিশ অভিযোগ বা প্রাথমিক রিপোর্ট (GD / FIR)',
+      title: 'থানা জিডি / পুলিশ অভিযোগ বা প্রাথমিক রিপোর্ট',
       description: 'নিরাপত্তা ঝুঁকি বা পূর্ববর্তী শারীরিক হুমকির বিষয়ে সংশ্লিষ্ট থানায় সাধারণ ডায়েরি (GD) হয়েছে কি না।',
       statutoryBasis: 'পুলিশ রেগুলেশন বেঙ্গল (PRB)',
       isChecked: true,
@@ -121,7 +121,7 @@ export function getDefaultLegalChecklist(category?: string): LegalChecklistItem[
     {
       id: 'chk-protection-order',
       category: 'adr',
-      title: 'জরুরি সুরক্ষা আদেশ (Interim Protection Order)',
+      title: 'জরুরি সুরক্ষা আদেশ',
       description: 'পারিবারিক সহিংসতা থেকে তাৎক্ষণিক সুরক্ষা পেতে জরুরি বাসস্থান বা অন্তর্বর্তীকালীন নিষেধাজ্ঞা প্রয়োজন কি না।',
       statutoryBasis: 'পারিবারিক সহিংসতা (সুরক্ষা) আইন ২০১০, ধারা ১১-১৪',
       isChecked: false,
