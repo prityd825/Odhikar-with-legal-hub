@@ -7,7 +7,8 @@ export type Language = 'both' | 'bn' | 'en';
   providedIn: 'root'
 })
 export class LanguageService {
-  private readonly STORAGE_KEY = 'odhikar_portal_lang_mode_v2';
+  // Change this key when the default language changes, so older saved choices do not override it
+  private readonly STORAGE_KEY = 'odhikar_portal_lang_mode_v3';
   
   // English is the default until the visitor picks a language
   readonly currentLang = signal<Language>(this.getInitialLang());
