@@ -8,9 +8,9 @@ export type Language = 'both' | 'bn' | 'en';
 })
 export class LanguageService {
   // Change this key when the default language changes, so older saved choices do not override it
-  private readonly STORAGE_KEY = 'odhikar_portal_lang_mode_v3';
+  private readonly STORAGE_KEY = 'odhikar_portal_lang_mode_v4';
   
-  // English is the default until the visitor picks a language
+  // Both languages are shown by default until the visitor picks a language
   readonly currentLang = signal<Language>(this.getInitialLang());
 
   readonly isBoth = computed(() => this.currentLang() === 'both');
@@ -30,7 +30,7 @@ export class LanguageService {
         }
       }
     } catch {}
-    return 'en';
+    return 'both';
   }
 
   setLang(lang: Language): void {
